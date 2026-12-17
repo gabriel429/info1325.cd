@@ -476,6 +476,31 @@
   border-radius: 8px;
 }
 
+/* Galerie insérée depuis l'éditeur (plusieurs images envoyées ensemble) */
+.article-content .article-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.article-content .article-gallery figure {
+  margin: 0;
+}
+
+.article-content .article-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (max-width: 575px) {
+  .article-content .article-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
 .article-content figcaption {
   margin-top: 8px;
   color: #667589;

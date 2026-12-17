@@ -408,6 +408,41 @@ require_once __DIR__ . '/admin_layout_top.php';
     height: auto;
     border: 0;
 }
+.wysiwyg-editor .article-gallery,
+.preview-article .article-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+}
+.wysiwyg-editor .article-gallery figure,
+.preview-article .article-gallery figure {
+    margin: 0;
+}
+.wysiwyg-editor .article-gallery img,
+.preview-article .article-gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+.editor-hint {
+    margin: 8px 0 0;
+    color: #6c757d;
+    font-size: 13px;
+}
+.upload-status {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #e7f1fb;
+    color: #164e87;
+    font-size: 14px;
+    font-weight: 600;
+}
+.toolbar button:disabled {
+    opacity: .5;
+    cursor: progress;
+}
 .cover-preview {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -543,7 +578,7 @@ require_once __DIR__ . '/admin_layout_top.php';
                     </div>
                     <div class="toolbar-group">
                         <button type="button" title="Lien" id="linkBtn"><i class="bi bi-link-45deg"></i></button>
-                        <button type="button" title="Image" id="imageBtn"><i class="bi bi-image"></i></button>
+                        <button type="button" title="Image(s) : une ou plusieurs" id="imageBtn"><i class="bi bi-images"></i></button>
                         <button type="button" title="Légende" id="captionBtn"><i class="bi bi-card-text"></i></button>
                         <button type="button" title="YouTube" id="youtubeBtn"><i class="bi bi-youtube"></i></button>
                         <button type="button" title="Vidéo" id="videoBtn"><i class="bi bi-camera-video"></i></button>
@@ -555,7 +590,9 @@ require_once __DIR__ . '/admin_layout_top.php';
                     </div>
                 </div>
                 <div id="editor" class="wysiwyg-editor" contenteditable="true"><?= $editorContent ?></div>
-                <input type="file" id="bodyImageInput" class="d-none" accept="image/*">
+                <input type="file" id="bodyImageInput" class="d-none" accept="image/*" multiple>
+                <p class="editor-hint"><i class="bi bi-info-circle me-1"></i>Bouton image : sélectionnez plusieurs photos à la fois (Ctrl ou Maj + clic) pour les insérer en galerie. Pour légender une photo, cliquez dessus puis sur le bouton Légende.</p>
+                <div id="uploadStatus" class="upload-status d-none" role="status" aria-live="polite"></div>
             </div>
         </div>
 
@@ -687,6 +724,8 @@ require_once __DIR__ . '/admin_layout_top.php';
     const coverInput = document.getElementById('coverInput');
     const coverPreview = document.getElementById('coverPreview');
     const bodyImageInput = document.getElementById('bodyImageInput');
+    const imageBtn = document.getElementById('imageBtn');
+    const uploadStatus = document.getElementById('uploadStatus');
     const csrfToken = form.querySelector('input[name="csrf_token"]').value;
     const uploadUrl = <?= json_encode(BASE_URL . 'pagesweb/upload_actualite_media/', JSON_UNESCAPED_SLASHES) ?>;
     let slugTouched = slugInput.value.trim() !== '';
@@ -839,47 +878,82 @@ require_once __DIR__ . '/admin_layout_top.php';
         syncContent();
     });
 
-    document.getElementById('imageBtn').addEventListener('click', function () {
+    imageBtn.addEventListener('click', function () {
         saveSelection();
         bodyImageInput.click();
     });
 
-    bodyImageInput.addEventListener('change', async function () {
-        const file = bodyImageInput.files && bodyImageInput.files[0];
-        if (!file) {
-            return;
-        }
-
+    async function uploadBodyImage(file) {
         const data = new FormData();
         data.append('csrf_token', csrfToken);
         data.append('media', file);
 
+        const response = await fetch(uploadUrl, {
+            method: 'POST',
+            body: data,
+            credentials: 'same-origin',
+            headers: {
+                'Accept': 'application/json',
+                'X-CSRF-Token': csrfToken
+            }
+        });
+        const rawResponse = (await response.text()).replace(/^\uFEFF/, '').trim();
+        let payload = {};
         try {
-            const response = await fetch(uploadUrl, {
-                method: 'POST',
-                body: data,
-                credentials: 'same-origin',
-                headers: {
-                    'Accept': 'application/json',
-                    'X-CSRF-Token': csrfToken
+            payload = rawResponse ? JSON.parse(rawResponse) : {};
+        } catch (parseError) {
+            throw new Error('Réponse serveur invalide pendant l’envoi de l’image. Réessayez avec une image moins lourde ou rechargez la page.');
+        }
+        if (!response.ok || !payload.success) {
+            throw new Error(payload.message || 'Upload impossible.');
+        }
+        return payload.url;
+    }
+
+    function setUploadStatus(text) {
+        uploadStatus.textContent = text;
+        uploadStatus.classList.toggle('d-none', text === '');
+    }
+
+    bodyImageInput.addEventListener('change', async function () {
+        const files = Array.from(bodyImageInput.files || []);
+        if (!files.length) {
+            return;
+        }
+
+        imageBtn.disabled = true;
+        const urls = [];
+        const errors = [];
+
+        try {
+            for (let i = 0; i < files.length; i++) {
+                setUploadStatus(files.length > 1
+                    ? 'Envoi de l’image ' + (i + 1) + ' sur ' + files.length + '…'
+                    : 'Envoi de l’image…');
+                try {
+                    urls.push(await uploadBodyImage(files[i]));
+                } catch (error) {
+                    errors.push(files[i].name + ' : ' + error.message);
                 }
-            });
-            const rawResponse = (await response.text()).replace(/^\uFEFF/, '').trim();
-            let payload = {};
-            try {
-                payload = rawResponse ? JSON.parse(rawResponse) : {};
-            } catch (parseError) {
-                throw new Error('Réponse serveur invalide pendant l’envoi de l’image. Réessayez avec une image moins lourde ou rechargez la page.');
             }
-            if (!response.ok || !payload.success) {
-                throw new Error(payload.message || 'Upload impossible.');
+
+            if (urls.length === 1) {
+                const caption = window.prompt('Légende de l’image') || '';
+                const captionHtml = caption.trim() ? '<figcaption>' + escapeHtml(caption.trim()) + '</figcaption>' : '';
+                insertHtml('<figure><img src="' + escapeAttr(urls[0]) + '" alt="">' + captionHtml + '</figure><p><br></p>');
+            } else if (urls.length > 1) {
+                const figures = urls.map(function (url) {
+                    return '<figure><img src="' + escapeAttr(url) + '" alt=""></figure>';
+                }).join('');
+                insertHtml('<div class="article-gallery">' + figures + '</div><p><br></p>');
             }
-            const caption = window.prompt('Légende de l’image') || '';
-            const captionHtml = caption.trim() ? '<figcaption>' + escapeHtml(caption.trim()) + '</figcaption>' : '';
-            insertHtml('<figure><img src="' + escapeAttr(payload.url) + '" alt="">' + captionHtml + '</figure><p><br></p>');
-        } catch (error) {
-            alert(error.message);
+
+            if (errors.length) {
+                alert((urls.length ? 'Certaines images n’ont pas pu être envoyées :\n' : 'Envoi impossible :\n') + errors.join('\n'));
+            }
         } finally {
+            setUploadStatus('');
+            imageBtn.disabled = false;
             bodyImageInput.value = '';
         }
     });
