@@ -160,7 +160,7 @@ body {
   margin: 0;
   overflow: hidden;
   color: #fff;
-  font-size: clamp(36px, 2.6vw, 44px) !important;
+  font-size: clamp(28px, 2vw, 34px) !important;
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.5px !important;
@@ -365,7 +365,7 @@ body {
   max-width: 760px;
   margin: 0;
   color: var(--color-navy);
-  font-size: 36px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.5px;
@@ -805,7 +805,7 @@ body {
 }
 
 .partners-band .section-title h2 {
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .partners-band .single-partner {
@@ -910,11 +910,11 @@ body {
   }
 
   .slider .single-slider h1 {
-    font-size: clamp(32px, 3.4vw, 42px) !important;
+    font-size: clamp(26px, 3vw, 30px) !important;
   }
 
   .institutional-copy h2 {
-    font-size: 34px;
+    font-size: 26px;
   }
 
   .homepage-institutional {
@@ -1045,7 +1045,7 @@ body {
   }
 
   .slider .single-slider h1 {
-    font-size: 28px !important;
+    font-size: 24px !important;
     line-height: 1.12;
     -webkit-line-clamp: 4;
   }
@@ -1181,7 +1181,7 @@ body {
   }
 
   .slider .single-slider h1 {
-    font-size: 24px !important;
+    font-size: 21px !important;
   }
 
   .slider .hero-slider,
@@ -1255,7 +1255,7 @@ body {
   }
 
   .institutional-copy h2 {
-    font-size: 1.7rem;
+    font-size: 22px;
   }
 
   .schedule .single-schedule .inner,
@@ -1297,4 +1297,136 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-align: left;
+}
+
+/* =====================================================================
+   Accueil mobile compact (≤ 767 px) : moins de défilement
+   ===================================================================== */
+@media (max-width: 767px) {
+  /* Introduction : étiquettes plus discrètes, boutons côte à côte */
+  .institutional-focus span {
+    min-height: 30px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .institutional-actions {
+    flex-direction: row;
+  }
+
+  .institutional-actions a {
+    flex: 1 1 0;
+    min-height: 40px;
+  }
+
+  /* Chiffres clés : grille 2 × 2 */
+  .fun-facts .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+  }
+
+  .fun-facts .row > [class*="col-"] {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fun-facts.section {
+    padding: 40px 0 !important;
+  }
+
+  .fun-facts .single-fun {
+    margin: 0;
+    padding: 14px 14px 16px;
+  }
+
+  .fun-facts .single-fun .counter {
+    font-size: 30px;
+  }
+
+  .fun-facts .single-fun .counter-suffix {
+    font-size: 18px;
+  }
+
+  .fun-facts .single-fun .counter,
+  .fun-facts .single-fun .counter-suffix {
+    margin-bottom: 4px;
+  }
+
+  .fun-facts .single-fun p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* Axes : rangée qui glisse au doigt */
+  .axes .row + .row {
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin: 0 -15px;
+    padding: 0 15px 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 15px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .axes .row + .row > [class*="col-"] {
+    flex: 0 0 82%;
+    max-width: 82%;
+    margin: 0;
+    padding: 0;
+    scroll-snap-align: start;
+  }
+
+  .axes .row + .row .axe-card-link {
+    height: 100%;
+  }
+
+  .axes .single-service {
+    height: 100%;
+    min-height: 210px;
+    margin-bottom: 0;
+  }
+
+  /* Actualités : la première avec photo, les suivantes en liste compacte */
+  .blog .row + .row > [class*="col-"] {
+    margin-bottom: 12px;
+  }
+
+  .blog .row + .row > [class*="col-"]:not(:first-child) .single-news {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .blog .row + .row > [class*="col-"]:not(:first-child) .news-head {
+    height: 100%;
+  }
+
+  .blog .row + .row > [class*="col-"]:not(:first-child) .news-head img {
+    height: 100% !important;
+    min-height: 96px;
+  }
+
+  .blog .row + .row > [class*="col-"]:not(:first-child) .news-body {
+    min-height: 0;
+    padding: 10px 14px;
+  }
+
+  .blog .row + .row > [class*="col-"]:not(:first-child) .news-content h2 {
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .blog .row + .row > [class*="col-"]:not(:first-child) .news-content .text {
+    display: none;
+  }
+
+  .blog .row + .row > [class*="col-"]:not(:first-child) .news-content .date {
+    margin-bottom: 0;
+  }
 }

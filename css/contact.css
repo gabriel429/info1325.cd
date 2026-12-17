@@ -31,8 +31,8 @@
 
 .caremed-hero h1 {
   margin: 18px 0 14px;
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  font-weight: 800;
+  font-size: clamp(30px, 1.6vw + 16px, 40px);
+  font-weight: 700;
   letter-spacing: -0.04em;
 }
 
@@ -323,7 +323,7 @@
   }
 
   .caremed-hero h1 {
-    font-size: 2.2rem;
+    font-size: 26px;
   }
 
   .caremed-hero .lead {

@@ -6,7 +6,7 @@
 .site-page-hero {
   background: var(--color-navy);
   color: #fff;
-  padding: 72px 0 58px !important;
+  padding: 52px 0 44px !important;
 }
 
 .site-page-heading {
@@ -34,11 +34,11 @@
 }
 
 .site-page-heading h1 {
-  margin: 14px 0 12px;
+  margin: 10px 0 10px;
   color: #fff;
-  font-size: 58px;
+  font-size: clamp(30px, 1.6vw + 16px, 40px);
   line-height: 1.08;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
@@ -46,28 +46,28 @@
   max-width: 760px;
   margin: 0;
   color: rgba(255, 255, 255, 0.86);
-  font-size: 18px;
-  line-height: 1.75;
+  font-size: 17px;
+  line-height: 1.65;
 }
 
 @media (max-width: 767px) {
   .site-page-hero {
-    padding: 52px 0 46px !important;
+    padding: 36px 0 32px !important;
   }
 
   .site-page-heading h1 {
-    font-size: 34px;
+    font-size: 26px;
   }
 
   .site-page-heading p {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.65;
   }
 }
 
 @media (max-width: 575px) {
   .site-page-heading h1 {
-    font-size: 30px;
+    font-size: 24px;
   }
 }
 
@@ -115,8 +115,8 @@
 .caremed-hero h1 {
   color: #fff;
   margin: 0;
-  font-weight: 800;
-  font-size: 44px;
+  font-weight: 700;
+  font-size: 36px;
   text-transform: none;
   animation: slideDown 0.6s ease-out;
 }
@@ -454,7 +454,7 @@
 
 /* Barre supérieure : bandeau marine discret */
 .header .topbar {
-  padding: 7px 0;
+  padding: 4px 0;
   background: var(--color-navy);
   border-bottom: 0;
 }
@@ -486,8 +486,8 @@
 }
 
 .header .top-social a {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
   font-size: 12px;
@@ -613,7 +613,7 @@
 .section-title h2 {
   margin: 0;
   color: var(--color-navy);
-  font-size: 34px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.5px;
@@ -627,7 +627,7 @@
   }
 
   .section-title h2 {
-    font-size: 26px;
+    font-size: 22px;
   }
 }
 
@@ -994,4 +994,48 @@ html.mobile-menu-open body {
 .header.sticky .header-inner {
   background: #fff;
   box-shadow: 0 8px 24px rgba(15, 39, 66, 0.12);
+}
+
+/* =====================================================================
+   En-tête compact : logo et barre principale plus bas
+   ===================================================================== */
+.header .header-inner {
+  min-height: 0;
+}
+
+.header .header-inner .inner {
+  padding: 6px 0;
+}
+
+.header .logo {
+  height: auto;
+  padding: 4px 0;
+}
+
+.header .logo img,
+.header .logo .logo-img {
+  width: 190px;
+  max-width: 190px;
+  height: auto;
+}
+
+@media (max-width: 991px) {
+  .header .logo {
+    max-width: none;
+  }
+
+  .header .logo img,
+  .header .logo .logo-img {
+    width: 165px;
+    max-width: min(165px, calc(100vw - 110px));
+  }
+
+  .mobile-menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.mobile-menu-logo img {
+  max-width: min(165px, calc(100vw - 110px));
 }
