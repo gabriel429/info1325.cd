@@ -27,19 +27,28 @@ for ($i=1;$i<=4;$i++) {
     if (!isset($facts[$i])) $facts[$i] = ['value'=>$defaults[$i]['value'],'text'=>$defaults[$i]['text']];
 }
 ?>
-<div class="container">
-    <h2 class="fun-facts-heading">Selon le rapport pays SN1325 2025</h2>
-</div>
         <div id="fun-facts" class="fun-facts section overlay">
             <div class="container">
+                <div class="section-title">
+                    <span class="section-eyebrow">Chiffres clés</span>
+                    <h2 class="fun-facts-heading">Selon le rapport pays SN1325 2025</h2>
+                </div>
                 <div class="row">
-                    <?php for ($i=1;$i<=4;$i++): ?>
+                    <?php for ($i=1;$i<=4;$i++):
+                        // Un texte saisi sous la forme « % des femmes… » : le % passe à côté du chiffre
+                        $factText = (string)$facts[$i]['text'];
+                        $factSuffix = '';
+                        if (preg_match('/^\s*%\s*/u', $factText)) {
+                            $factSuffix = '%';
+                            $factText = (string)preg_replace('/^\s*%\s*/u', '', $factText);
+                        }
+                    ?>
                     <div class="col-lg-3 col-md-6 col-12">
                         <!-- Start Single Fun -->
                         <div class="single-fun">
                                 <div class="content">
-                                <span class="counter"><?= htmlspecialchars($facts[$i]['value']) ?></span>
-                                <p><?= htmlspecialchars($facts[$i]['text']) ?></p>
+                                <span class="counter"><?= htmlspecialchars($facts[$i]['value']) ?></span><?php if ($factSuffix !== ''): ?><span class="counter-suffix"><?= $factSuffix ?></span><?php endif; ?>
+                                <p><?= htmlspecialchars($factText) ?></p>
                             </div>
                         </div>
                         <!-- End Single Fun -->

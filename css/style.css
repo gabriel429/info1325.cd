@@ -844,7 +844,7 @@ body{
 	color: var(--color-navy);
 	font-size: 13px;
 	font-weight: 700;
-	text-transform: capitalize;
+	text-transform: none;
 	padding: 10px 14px;
 	position: relative;
 	display: inline-block;
@@ -1073,7 +1073,7 @@ body{
 
 	margin-bottom: 5px;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 }
 
@@ -1164,7 +1164,7 @@ body{
 
 	font-weight: 400;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	background: transparent;
 	border-radius: 0;
@@ -1457,8 +1457,10 @@ body > section.slider > div {
 /* If container (.container or .row) adds vertical padding, reset inside hero-slider */
 .hero-slider .container,
 .hero-slider .row {
-	margin: 0 !important;
-	padding: 0 !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
 }
 
 /* Force hero-slider to fill its parent section (full width & height) */
@@ -1912,7 +1914,7 @@ body > section.slider {
 
 	display:inline-block;
 
-	text-transform:capitalize;
+	text-transform: none;
 
 	color:#fff;
 
@@ -3056,7 +3058,7 @@ body > section.slider {
 
 .services .single-service h4{
 
-	text-transform:capitalize;
+	text-transform: none;
 
 	margin-bottom:25px;
 
@@ -3728,7 +3730,7 @@ body > section.slider {
 
 	color: #666;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	margin-bottom: 18px;
 
@@ -4094,7 +4096,7 @@ body > section.slider {
 
 	font-size: 18px;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	font-weight: 500;
 
@@ -4536,7 +4538,7 @@ body > section.slider {
 
 	font-weight: 400;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	font-size: 13px;
 
@@ -4612,7 +4614,7 @@ body > section.slider {
 
 	font-weight: 600;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	margin-bottom: 30px;
 
@@ -4930,7 +4932,7 @@ body > section.slider {
 
 	padding: 8px 14px;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	border-radius: 0;
 
@@ -5344,7 +5346,7 @@ body > section.slider {
 
 	text-align: left;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	font-size: 18px;
 
@@ -5536,7 +5538,7 @@ body > section.slider {
 
 .news-single .single-comments a {
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	font-size: 13px;
 
@@ -5628,7 +5630,7 @@ body > section.slider {
 
 	margin-bottom: 20px;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 }
 
@@ -5906,7 +5908,7 @@ body > section.slider {
 
 	border: 1px solid #eee;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	padding: 0px 18px;
 
@@ -5932,7 +5934,7 @@ body > section.slider {
 
 	border:1px solid #eee;
 
-	text-transform:capitalize;
+	text-transform: none;
 
 	resize:none;
 
@@ -5950,7 +5952,7 @@ body > section.slider {
 
 	border: 1px solid #eee;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	padding: 0px 18px;
 
@@ -6156,7 +6158,7 @@ body > section.slider {
 
 	line-height: 27px;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	margin-bottom: 12px;
 
@@ -6234,7 +6236,7 @@ body > section.slider {
 
 	border: 1px solid #eee;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	padding: 0px 18px;
 
@@ -6466,7 +6468,7 @@ body > section.slider {
 
 	line-height: 27px;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	margin-bottom: 12px;
 
@@ -6544,7 +6546,7 @@ body > section.slider {
 
 	border: 1px solid #eee;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	padding: 0px 18px;
 
@@ -6920,7 +6922,7 @@ body > section.slider {
 
 	line-height: 27px;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	margin-bottom: 12px;
 
@@ -6982,7 +6984,7 @@ body > section.slider {
 
 	border: 1px solid #eee;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	padding: 0px 18px;
 
@@ -7004,7 +7006,7 @@ body > section.slider {
 
 	border: 1px solid #eee;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	padding:18px;
 
@@ -8468,7 +8470,7 @@ body > section.slider {
 
 	color: #fff;
 
-	text-transform: capitalize;
+	text-transform: none;
 
 	-webkit-transition: all 0.4s ease;
 
@@ -8494,13 +8496,13 @@ body > section.slider {
 
 	font-weight:600;
 
-	text-transform:capitalize;
+	text-transform: none;
 
 	margin-bottom:40px;
 
 	padding-bottom:20px;
 
-	text-transform:capitalize;
+	text-transform: none;
 
 	position:relative;
 

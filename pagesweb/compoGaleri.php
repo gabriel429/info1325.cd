@@ -65,7 +65,8 @@ usort($galleryItems, static function ($left, $right): int {
         <div class="row">
             <div class="col-lg-12">
                 <div class="section-title">
-                    <h2>GALERIE PHOTOS</h2>
+                    <span class="section-eyebrow">En images</span>
+                    <h2>Galerie photos</h2>
                 </div>
             </div>
         </div>

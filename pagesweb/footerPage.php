@@ -62,9 +62,9 @@
 
                                     <li><a href="https://genre.gouv.cd/" target="_blank" rel="noopener noreferrer"><i class="fa fa-caret-right" aria-hidden="true"></i>MGFE</a></li>
 
-                                    <li><a href="https://www.unwomen.org/fr" target="_blank" rel="noopener noreferrer"><i class="fa fa-caret-right" aria-hidden="true"></i>ONUFEMMES</a></li>
+                                    <li><a href="https://www.unwomen.org/fr" target="_blank" rel="noopener noreferrer"><i class="fa fa-caret-right" aria-hidden="true"></i>ONU Femmes</a></li>
 
-                                    <li><a href="https://www.norway.no/fr/democratic-republic-of-congo/" target="_blank" rel="noopener noreferrer"><i class="fa fa-caret-right" aria-hidden="true"></i>AMBASSADE NORVEGE</a></li>
+                                    <li><a href="https://www.norway.no/fr/democratic-republic-of-congo/" target="_blank" rel="noopener noreferrer"><i class="fa fa-caret-right" aria-hidden="true"></i>Ambassade de Norvège</a></li>
 
     
                                 </ul>

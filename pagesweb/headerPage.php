@@ -280,7 +280,7 @@ $headerSocialLinks = [
 
 						<nav class="topbar-links" aria-label="Liens rapides">
 							<ul class="top-link">
-								<li><a href="<?= URL_SECRETAIRIATNATIONAL ?>">A propos</a></li>
+								<li><a href="<?= URL_SECRETAIRIATNATIONAL ?>">À propos</a></li>
 								<li><a href="<?= URL_CONTACT ?>">Contact</a></li>
 							</ul>
 						</nav>
@@ -367,13 +367,13 @@ $headerSocialLinks = [
 
 											</li>
 
-												<li class="<?= $isActualitesPage ? 'active' : '' ?>"><a href="<?= URL_ACTUALITES ?>">ACTUALITÉS</a></li>
+												<li class="<?= $isActualitesPage ? 'active' : '' ?>"><a href="<?= URL_ACTUALITES ?>">Actualités</a></li>
 
-												<li class="<?= $isDocumentationPage ? 'active' : '' ?>"><a href="<?= URL_DOCUMENTATION ?>">DOCUMENTATION</a></li>
+												<li class="<?= $isDocumentationPage ? 'active' : '' ?>"><a href="<?= URL_DOCUMENTATION ?>">Documentation</a></li>
 
-												<li class="<?= $isResolutionPage ? 'active' : '' ?>"><a href="<?= URL_RESOLUTION1325 ?>">RÉSOLUTION<i class="icofont-rounded-down"></i></a></li>
+												<li class="<?= $isResolutionPage ? 'active' : '' ?>"><a href="<?= URL_RESOLUTION1325 ?>">Résolution 1325</a></li>
 
-												<li class="<?= $isSecretariatGroup ? 'active' : '' ?>"><a href="<?= URL_SECRETAIRIATNATIONAL ?>">SECRÉTARIAT<i class="icofont-rounded-down"></i></a>
+												<li class="<?= $isSecretariatGroup ? 'active' : '' ?>"><a href="<?= URL_SECRETAIRIATNATIONAL ?>">Secrétariat<i class="icofont-rounded-down" aria-hidden="true"></i></a>
 
 												<ul class="dropdown">
 

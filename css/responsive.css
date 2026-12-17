@@ -210,7 +210,7 @@ Version:	1.1
 }
 .header.style2 .single-widget p {
 	margin-bottom: 0;
-	text-transform: capitalize;
+	text-transform: none;
 	font-size: 13px;
 }
 .header.style2 .single-widget i {

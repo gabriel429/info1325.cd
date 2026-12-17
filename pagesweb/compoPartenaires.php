@@ -4,6 +4,10 @@ if (!isset($pdo)) require_once __DIR__ . '/connectDb.php';
 ?>
 <section class="partners-band section">
 	<div class="container">
+		<div class="section-title">
+			<span class="section-eyebrow">Partenaires</span>
+			<h2>Partenaires techniques et financiers</h2>
+		</div>
 		<div class="row">
 			<div class="col-12">
 				<?php

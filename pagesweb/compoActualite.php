@@ -56,6 +56,7 @@ $actualites = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="row">
             <div class="col-lg-12">
                 <div class="section-title">
+                    <span class="section-eyebrow">À la une</span>
                     <h2>Actualités 1325</h2>
                 </div>
             </div>
