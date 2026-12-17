@@ -490,52 +490,129 @@ function get_documentation_stats($pdo, $days = 30, $limit = 5) {
         'recent_events' => []
     ];
 
-    try {
-        $periodCondition = $days === 1
-            ? 'event_date = CURDATE()'
-            : 'event_date >= DATE_SUB(CURDATE(), INTERVAL ' . ($days - 1) . ' DAY)';
+    $periodCondition = $days === 1
+        ? 'event_date = CURDATE()'
+        : 'event_date >= DATE_SUB(CURDATE(), INTERVAL ' . ($days - 1) . ' DAY)';
 
-        $totalsSql = '
+    // Chaque requête a son propre try : une erreur sur l'une ne vide plus les autres blocs.
+    // L'ancienne version triait par « ORDER BY (views + downloads) » : MariaDB (hébergeur)
+    // refuse un alias d'agrégat dans une expression (erreur 1247), ce qui vidait
+    // « Top documents » et « Dernières interactions ». Le tri et la fusion des titres
+    // se font désormais en PHP, avec des requêtes simples acceptées par MySQL et MariaDB.
+    try {
+        $totalsRow = $pdo->query('
             SELECT
                 SUM(CASE WHEN event_type = "view" THEN 1 ELSE 0 END) AS total_views,
                 SUM(CASE WHEN event_type = "download" THEN 1 ELSE 0 END) AS total_downloads
             FROM documentation_events
-            WHERE ' . $periodCondition;
-
-        $totalsRow = $pdo->query($totalsSql)->fetch(PDO::FETCH_ASSOC);
+            WHERE ' . $periodCondition)->fetch(PDO::FETCH_ASSOC);
         $stats['total_views'] = (int)($totalsRow['total_views'] ?? 0);
         $stats['total_downloads'] = (int)($totalsRow['total_downloads'] ?? 0);
-
-        $topSql = '
-            SELECT
-                COALESCE(d.id, 0) AS id,
-                COALESCE(NULLIF(d.titreDoc, ""), NULLIF(e.doc_title, ""), NULLIF(e.file_name, ""), "Document sans titre") AS titreDoc,
-                SUM(CASE WHEN e.event_type = "view" THEN 1 ELSE 0 END) AS views,
-                SUM(CASE WHEN e.event_type = "download" THEN 1 ELSE 0 END) AS downloads
-            FROM documentation_events e
-            LEFT JOIN documentations d ON d.id = e.documentation_id
-            WHERE ' . $periodCondition . '
-            GROUP BY COALESCE(d.id, 0), COALESCE(NULLIF(d.titreDoc, ""), NULLIF(e.doc_title, ""), NULLIF(e.file_name, ""), "Document sans titre")
-            ORDER BY (views + downloads) DESC
-            LIMIT ' . $limit;
-
-        $stats['top_documents'] = $pdo->query($topSql)->fetchAll(PDO::FETCH_ASSOC);
-
-        $recentSql = '
-            SELECT
-                e.event_type,
-                e.event_time,
-                e.page_url,
-                COALESCE(NULLIF(d.titreDoc, ""), NULLIF(e.doc_title, ""), NULLIF(e.file_name, ""), "Document sans titre") AS titreDoc
-            FROM documentation_events e
-            LEFT JOIN documentations d ON d.id = e.documentation_id
-            WHERE ' . $periodCondition . '
-            ORDER BY e.event_time DESC
-            LIMIT 10';
-
-        $stats['recent_events'] = $pdo->query($recentSql)->fetchAll(PDO::FETCH_ASSOC);
     } catch (PDOException $e) {
-        error_log('Error fetching documentation stats: ' . $e->getMessage());
+        error_log('Error fetching documentation totals: ' . $e->getMessage());
+    }
+
+    $groups = [];
+    try {
+        $rows = $pdo->query('
+            SELECT
+                documentation_id,
+                file_name,
+                MAX(doc_title) AS doc_title,
+                SUM(CASE WHEN event_type = "view" THEN 1 ELSE 0 END) AS views,
+                SUM(CASE WHEN event_type = "download" THEN 1 ELSE 0 END) AS downloads
+            FROM documentation_events
+            WHERE ' . $periodCondition . '
+            GROUP BY documentation_id, file_name')->fetchAll(PDO::FETCH_ASSOC);
+
+        foreach ($rows as $row) {
+            $docId = (int)($row['documentation_id'] ?? 0);
+            $key = $docId > 0 ? 'id:' . $docId : 'file:' . (string)($row['file_name'] ?? '');
+            if (!isset($groups[$key])) {
+                $groups[$key] = [
+                    'id' => $docId,
+                    'doc_title' => '',
+                    'file_name' => (string)($row['file_name'] ?? ''),
+                    'views' => 0,
+                    'downloads' => 0,
+                ];
+            }
+            $groups[$key]['views'] += (int)$row['views'];
+            $groups[$key]['downloads'] += (int)$row['downloads'];
+            if ($groups[$key]['doc_title'] === '' && !empty($row['doc_title'])) {
+                $groups[$key]['doc_title'] = (string)$row['doc_title'];
+            }
+        }
+    } catch (PDOException $e) {
+        error_log('Error fetching top documents: ' . $e->getMessage());
+    }
+
+    $recent = [];
+    try {
+        $recent = $pdo->query('
+            SELECT event_type, event_time, page_url, documentation_id, doc_title, file_name
+            FROM documentation_events
+            WHERE ' . $periodCondition . '
+            ORDER BY event_time DESC, id DESC
+            LIMIT 10')->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        error_log('Error fetching recent documentation events: ' . $e->getMessage());
+    }
+
+    // Titres actuels des documents concernés
+    $ids = [];
+    foreach ($groups as $group) {
+        if ($group['id'] > 0) {
+            $ids[$group['id']] = true;
+        }
+    }
+    foreach ($recent as $row) {
+        if ((int)($row['documentation_id'] ?? 0) > 0) {
+            $ids[(int)$row['documentation_id']] = true;
+        }
+    }
+    $titles = [];
+    if ($ids) {
+        try {
+            $idList = implode(',', array_map('intval', array_keys($ids)));
+            foreach ($pdo->query('SELECT id, titreDoc FROM documentations WHERE id IN (' . $idList . ')') as $doc) {
+                $titles[(int)$doc['id']] = (string)$doc['titreDoc'];
+            }
+        } catch (PDOException $e) {
+            error_log('Error fetching documentation titles: ' . $e->getMessage());
+        }
+    }
+
+    $titleFor = static function (int $docId, $docTitle, $fileName) use ($titles): string {
+        foreach ([$titles[$docId] ?? '', $docTitle, $fileName] as $candidate) {
+            $candidate = trim((string)$candidate);
+            if ($candidate !== '') {
+                return $candidate;
+            }
+        }
+        return 'Document sans titre';
+    };
+
+    foreach ($groups as $group) {
+        $stats['top_documents'][] = [
+            'id' => $group['id'],
+            'titreDoc' => $titleFor($group['id'], $group['doc_title'], $group['file_name']),
+            'views' => $group['views'],
+            'downloads' => $group['downloads'],
+        ];
+    }
+    usort($stats['top_documents'], static function ($a, $b) {
+        return ($b['views'] + $b['downloads']) <=> ($a['views'] + $a['downloads']);
+    });
+    $stats['top_documents'] = array_slice($stats['top_documents'], 0, $limit);
+
+    foreach ($recent as $row) {
+        $stats['recent_events'][] = [
+            'event_type' => $row['event_type'],
+            'event_time' => $row['event_time'],
+            'page_url' => $row['page_url'],
+            'titreDoc' => $titleFor((int)($row['documentation_id'] ?? 0), $row['doc_title'] ?? '', $row['file_name'] ?? ''),
+        ];
     }
 
     return $stats;
