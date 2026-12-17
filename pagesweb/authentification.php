@@ -102,101 +102,204 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Connexion - SN1325</title>
-    <link rel="stylesheet" href="<?= CSS_DIR ?>bootstrap.min.css">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Connexion – Administration SN1325</title>
+    <link rel="icon" type="image/png" href="<?= IMG_DIR ?>favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Couleurs du site public (css/theme.css) */
+        :root {
+            --navy: #0f2742; --navy-soft: #183a5e; --primary: #164e87; --primary-hover: #0f3a66;
+            --primary-soft: #e7eef7; --gold: #f2b84b; --ink: #1d2430; --muted: #5a6575;
+            --border: #d5dde8; --danger: #b42318;
+            --font-heading: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        * { box-sizing: border-box; }
         body {
             margin: 0;
-            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #f5f7fb;
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .login-shell {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            max-width: 900px;
+            background: #fff;
+            border: 1px solid #e3e8ef;
+            border-radius: 16px;
+            box-shadow: 0 14px 34px rgba(15, 39, 66, .12);
             overflow: hidden;
-            position: relative;
         }
-
-        .animated-background {
-            position: fixed;
-            top: 0;
-            left: 0;
+        .login-brand {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 32px;
+            padding: 40px;
+            background: linear-gradient(160deg, var(--navy) 0%, var(--navy-soft) 100%);
+            color: #fff;
+        }
+        .login-brand img { display: block; width: 210px; max-width: 100%; height: auto; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font: 600 12px/1.2 var(--font-heading);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+        .eyebrow::before { content: ""; width: 24px; height: 3px; border-radius: 3px; background: var(--gold); }
+        .login-brand h1 {
+            margin: 12px 0 10px;
+            font: 700 26px/1.25 var(--font-heading);
+        }
+        .login-brand p { margin: 0; color: rgba(255, 255, 255, .8); }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .back-link:hover { color: var(--gold); }
+        .login-form { padding: 44px 40px; }
+        .login-form h2 { margin: 0 0 6px; font: 700 22px/1.3 var(--font-heading); color: var(--navy); }
+        .login-form .intro { margin: 0 0 24px; color: var(--muted); }
+        .field { margin-bottom: 18px; }
+        .field label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; }
+        .field input {
             width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #8b5cf6, #ec4899);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
+            min-height: 46px;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font: inherit;
+            color: var(--ink);
+            background: #fff;
+            transition: border-color .2s, box-shadow .2s;
         }
-
-        @keyframes gradientShift {
-            0% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-            100% {
-                background-position: 0% 50%;
-            }
+        .field input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(22, 78, 135, .18);
         }
-
-        .animated-background::before {
-            content: '';
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 104px; }
+        .toggle-password {
             position: absolute;
-            top: 0;
-            left: 0;
+            top: 50%;
+            right: 6px;
+            transform: translateY(-50%);
+            padding: 6px 10px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--primary);
+            font: 600 13px/1 var(--font-body);
+            cursor: pointer;
+        }
+        .toggle-password:hover { background: var(--primary-soft); }
+        .toggle-password:focus-visible, .back-link:focus-visible, .btn-login:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .btn-login {
             width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
-            animation: pulse 8s ease-in-out infinite;
+            min-height: 48px;
+            margin-top: 6px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--primary);
+            color: #fff;
+            font: 600 15px/1 var(--font-heading);
+            cursor: pointer;
+            transition: background-color .2s;
         }
-
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 0.5;
-            }
-            50% {
-                opacity: 1;
-            }
+        .btn-login:hover { background: var(--primary-hover); }
+        .login-error {
+            margin-bottom: 20px;
+            padding: 12px 14px;
+            border: 1px solid #f3c3be;
+            border-left: 4px solid var(--danger);
+            border-radius: 10px;
+            background: #fdf1f0;
+            color: var(--danger);
+            font-size: 14px;
         }
-
-        .card {
-            background: rgba(255, 255, 255, 0.95) !important;
-            backdrop-filter: blur(10px);
-            border: none !important;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
-        }
-
-        .container {
-            position: relative;
-            z-index: 1;
+        .login-note { margin: 22px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+        @media (max-width: 767px) {
+            body { padding: 0; align-items: stretch; background: #fff; }
+            .login-shell { grid-template-columns: 1fr; border: 0; border-radius: 0; box-shadow: none; }
+            .login-brand { padding: 22px 20px 24px; gap: 18px; }
+            .login-brand img { width: 165px; }
+            .login-brand h1 { font-size: 20px; margin-top: 8px; }
+            .login-brand p { display: none; }
+            .login-form { padding: 28px 20px 36px; }
         }
     </style>
 </head>
-<body class="d-flex align-items-center" style="height:100vh;">
-<div class="animated-background"></div>
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-md-5">
-      <div class="card shadow-sm">
-        <div class="card-body p-4">
-          <h4 class="mb-3 text-center">Administration SN1325</h4>
-          <?php if ($error): ?>
-            <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
-          <?php endif; ?>
-          <form method="post" novalidate>
-            <div class="mb-3">
-              <label class="form-label">Email</label>
-              <input name="email" type="email" class="form-control" required>
-            </div>
-            <div class="mb-3">
-              <label class="form-label">Mot de passe</label>
-              <input name="password" type="password" class="form-control" required>
-            </div>
-            <button class="btn btn-primary w-100">Se connecter</button>
-          </form>
+<body>
+<main class="login-shell">
+    <section class="login-brand">
+        <img src="<?= IMG_DIR ?>logoMingenre03.png" alt="Ministère du Genre, Famille et Enfant – Secrétariat National Permanent 1325">
+        <div>
+            <span class="eyebrow">Espace d’administration</span>
+            <h1>Secrétariat National Permanent 1325</h1>
+            <p>Gestion des actualités, de la documentation et des contenus du site info1325.cd.</p>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
-<script src="<?= JS_DIR ?>bootstrap.min.js"></script>
+        <a class="back-link" href="<?= URL_ACCUEIL ?>"><span aria-hidden="true">←</span> Retour au site public</a>
+    </section>
+
+    <section class="login-form">
+        <h2>Connexion</h2>
+        <p class="intro">Saisissez vos identifiants pour accéder à l’administration.</p>
+        <?php if ($error): ?>
+            <div class="login-error" role="alert"><?= htmlspecialchars($error) ?></div>
+        <?php endif; ?>
+        <form method="post" novalidate>
+            <div class="field">
+                <label for="email">Adresse e-mail</label>
+                <input id="email" name="email" type="email" autocomplete="username" required value="<?= htmlspecialchars((string)($_POST['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+            </div>
+            <div class="field">
+                <label for="password">Mot de passe</label>
+                <div class="password-wrap">
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    <button type="button" class="toggle-password" aria-controls="password" aria-pressed="false">Afficher</button>
+                </div>
+            </div>
+            <button type="submit" class="btn-login">Se connecter</button>
+        </form>
+        <p class="login-note">Mot de passe oublié ? Contactez un administrateur du Secrétariat.</p>
+    </section>
+</main>
+<script>
+(function () {
+    var button = document.querySelector('.toggle-password');
+    var input = document.getElementById('password');
+    if (!button || !input) return;
+    button.addEventListener('click', function () {
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        button.textContent = show ? 'Masquer' : 'Afficher';
+        button.setAttribute('aria-pressed', show ? 'true' : 'false');
+        input.focus();
+    });
+})();
+</script>
 </body>
 </html>
