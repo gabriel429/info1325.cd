@@ -97,7 +97,7 @@
                                         </section>
 
                                         <div class="body-text">
-                                            <section id="contexte" class="section-block">
+                                            <section id="contexte" class="section-block" data-accordion-mobile>
                                                 <div class="section-heading">
                                                     <span class="section-kicker">Organisation</span>
                                                     <h3>Composition du Secrétariat</h3>
@@ -133,7 +133,7 @@
                                                 </div>
                                             </section>
 
-                                            <section id="missions" class="section-block">
+                                            <section id="missions" class="section-block" data-accordion-mobile>
                                                 <div class="section-heading">
                                                     <span class="section-kicker">Mandat opérationnel</span>
                                                     <h3>Missions assignées au SN1325</h3>
@@ -152,7 +152,7 @@
                                                 </div>
                                             </section>
 
-                                            <section id="institutions" class="section-block institutions">
+                                            <section id="institutions" class="section-block institutions" data-accordion-mobile>
                                                 <div class="section-heading">
                                                     <span class="section-kicker">Écosystème</span>
                                                     <h3>Structure institutionnelle et partenaires</h3>
@@ -181,7 +181,7 @@
                                                 </div>
                                             </section>
 
-                                            <section id="resultats" class="section-block results">
+                                            <section id="resultats" class="section-block results" data-accordion-mobile>
                                                 <div class="section-heading">
                                                     <span class="section-kicker">Impact</span>
                                                     <h3>Résultats et défis</h3>
