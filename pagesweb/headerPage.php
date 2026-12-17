@@ -70,7 +70,10 @@ if (!function_exists('meta_absolute_url')) {
 $metaTitle = $pageTitle ?? $PAGE_TITLE ?? 'SN1325 - Secrétariat National de la Résolution 1325 en RDC';
 $metaDescription = meta_plain_text($pageDescription ?? 'Plateforme officielle du Secrétariat National Permanent 1325 en République Démocratique du Congo.');
 $metaUrl = meta_absolute_url($pageUrl ?? ($_SERVER['REQUEST_URI'] ?? BASE_URL));
-$metaImage = meta_absolute_url($pageImage ?? (IMG_DIR . 'logo.png'));
+// Image de partage par défaut (WhatsApp, Facebook, LinkedIn…) : 1200 × 630 px.
+// Les articles fournissent leur propre $pageImage (image de couverture).
+$metaImageIsDefault = empty($pageImage);
+$metaImage = meta_absolute_url($metaImageIsDefault ? IMG_DIR . 'og-sn1325.jpg' : $pageImage);
 $metaImageAlt = meta_plain_text($pageImageAlt ?? $metaTitle, 120);
 $metaType = $pageType ?? 'website';
 $googleTagId = '';
@@ -155,6 +158,11 @@ $headerSocialLinks = [
 		<meta property="og:image" content="<?= meta_escape($metaImage) ?>">
 		<meta property="og:image:secure_url" content="<?= meta_escape($metaImage) ?>">
 		<meta property="og:image:alt" content="<?= meta_escape($metaImageAlt) ?>">
+		<?php if ($metaImageIsDefault): ?>
+		<meta property="og:image:type" content="image/jpeg">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<?php endif; ?>
 		<meta name="twitter:card" content="summary_large_image">
 		<meta name="twitter:title" content="<?= meta_escape($metaTitle) ?>">
 		<meta name="twitter:description" content="<?= meta_escape($metaDescription) ?>">
