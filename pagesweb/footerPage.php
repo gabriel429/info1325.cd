@@ -224,7 +224,6 @@
 <script src="<?= asset_url(JS_DIR . 'jquery.min.js') ?>"></script>
 <!-- jQuery Migrate : requis par owl-carousel (utilise .andSelf(), retiré de jQuery 3) -->
 <script src="<?= asset_url(JS_DIR . 'jquery-migrate-3.0.0.js') ?>"></script>
-<script src="<?= asset_url(JS_DIR . 'slicknav.min.js') ?>"></script>
 <script src="<?= asset_url(JS_DIR . 'jquery.scrollUp.min.js') ?>"></script>
 <script src="<?= asset_url(JS_DIR . 'owl-carousel.js') ?>"></script>
 <script src="<?= asset_url(JS_DIR . 'jquery.magnific-popup.min.js') ?>"></script>

@@ -198,7 +198,6 @@ $headerSocialLinks = [
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'bootstrap.min.css') ?>">
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'font-awesome.min.css') ?>">
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'icofont.css') ?>">
-		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'slicknav.min.css') ?>">
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'owl-carousel.css') ?>">
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'magnific-popup.css') ?>">
 
@@ -347,7 +346,12 @@ $headerSocialLinks = [
 
 								<!-- Mobile Nav -->
 
-								<div class="mobile-nav"></div>
+								<div class="mobile-nav">
+									<button type="button" class="mobile-menu-toggle" aria-controls="mobile-menu" aria-expanded="false">
+										<span class="mobile-menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+										<span class="sr-only">Ouvrir le menu</span>
+									</button>
+								</div>
 
 								<!-- End Mobile Nav -->
 
@@ -417,6 +421,68 @@ $headerSocialLinks = [
 		</header>
 
 		<!-- End Header Area -->
+
+		<!-- Menu mobile (écrans < 992 px) -->
+		<div class="mobile-menu-backdrop" data-mobile-menu-close hidden></div>
+		<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu principal" hidden>
+			<div class="mobile-menu-head">
+				<a href="https://info1325.cd/" class="mobile-menu-logo">
+					<img src="<?= IMG_DIR ?>logoMingenre02.png" alt="Ministère du Genre, Famille et Enfant – Secrétariat National Permanent 1325">
+				</a>
+				<button type="button" class="mobile-menu-close" data-mobile-menu-close>
+					<i class="fa fa-times" aria-hidden="true"></i>
+					<span class="sr-only">Fermer le menu</span>
+				</button>
+			</div>
+			<nav class="mobile-menu-body" aria-label="Navigation principale">
+				<ul class="mobile-menu-list">
+					<li><a class="mobile-menu-link<?= $isHomePage ? ' is-active' : '' ?>" href="https://info1325.cd/"<?= $isHomePage ? ' aria-current="page"' : '' ?>>Accueil</a></li>
+					<li><a class="mobile-menu-link<?= $isActualitesPage ? ' is-active' : '' ?>" href="<?= URL_ACTUALITES ?>"<?= $isActualitesPage ? ' aria-current="page"' : '' ?>>Actualités</a></li>
+					<li><a class="mobile-menu-link<?= $isDocumentationPage ? ' is-active' : '' ?>" href="<?= URL_DOCUMENTATION ?>"<?= $isDocumentationPage ? ' aria-current="page"' : '' ?>>Documentation</a></li>
+					<li><a class="mobile-menu-link<?= $isResolutionPage ? ' is-active' : '' ?>" href="<?= URL_RESOLUTION1325 ?>"<?= $isResolutionPage ? ' aria-current="page"' : '' ?>>Résolution 1325</a></li>
+					<li class="mobile-menu-group">
+						<button type="button" class="mobile-menu-link mobile-menu-expand<?= $isSecretariatGroup ? ' is-active' : '' ?>" aria-expanded="<?= $isSecretariatGroup ? 'true' : 'false' ?>" aria-controls="mobile-menu-secretariat">
+							<span>Secrétariat</span>
+							<i class="fa fa-angle-down" aria-hidden="true"></i>
+						</button>
+						<ul class="mobile-submenu" id="mobile-menu-secretariat"<?= $isSecretariatGroup ? '' : ' hidden' ?>>
+							<li>
+								<a href="<?= URL_SECRETAIRIATNATIONAL ?>"<?= $currentScript === 'secretariat.php' ? ' aria-current="page"' : '' ?>>
+									<i class="fa fa-university" aria-hidden="true"></i>
+									<span><strong>Le Secrétariat</strong><small>Mission, composition et organisation</small></span>
+								</a>
+							</li>
+							<li>
+								<a href="<?= URL_GALERIE ?>"<?= $currentScript === 'gallery.php' ? ' aria-current="page"' : '' ?>>
+									<i class="fa fa-picture-o" aria-hidden="true"></i>
+									<span><strong>Galerie</strong><small>Photos des activités et événements</small></span>
+								</a>
+							</li>
+							<li>
+								<a href="<?= URL_CONTACT ?>"<?= $currentScript === 'contact.php' ? ' aria-current="page"' : '' ?>>
+									<i class="fa fa-envelope-o" aria-hidden="true"></i>
+									<span><strong>Contact</strong><small>Nous écrire, nous trouver à Kinshasa</small></span>
+								</a>
+							</li>
+						</ul>
+					</li>
+				</ul>
+				<a class="btn mobile-menu-cta" href="https://sn1325.org/" target="_blank" rel="noopener noreferrer">Base de données SN1325 <i class="fa fa-external-link" aria-hidden="true"></i></a>
+				<div class="mobile-menu-foot">
+					<?php if ($topbarEmail !== ''): ?>
+						<a class="mobile-menu-mail" href="mailto:<?= meta_escape($topbarEmail) ?>"><i class="fa fa-envelope" aria-hidden="true"></i><?= meta_escape($topbarEmail) ?></a>
+					<?php endif; ?>
+					<?php if ($topbarPhone !== ''): ?>
+						<a class="mobile-menu-mail" href="tel:<?= meta_escape(preg_replace('/[^0-9+]/', '', $topbarPhone)) ?>"><i class="fa fa-phone" aria-hidden="true"></i><?= meta_escape($topbarPhone) ?></a>
+					<?php endif; ?>
+					<ul class="mobile-menu-social" aria-label="Réseaux sociaux">
+						<?php foreach ($headerSocialLinks as $socialLink): ?>
+							<li><a href="<?= meta_escape($socialLink['url']) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= meta_escape($socialLink['label']) ?>"><?= $socialLink['icon'] ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			</nav>
+		</div>
 
 <?php
 // Affiche une zone "breadcrumbs overlay" par défaut pour toutes les pages

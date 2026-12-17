@@ -44,17 +44,73 @@
 			$('.header').toggleClass('sticky', $(this).scrollTop() > 100);
 		});
 
-		/* Menu mobile */
-		if (typeof $.fn.slicknav === 'function') {
-			$('.menu').slicknav({
-				prependTo: '.mobile-nav',
-				duration: 300,
-				closeOnClick: true
-			});
-			if ($('.mobile-nav .slicknav_nav .mobile-menu-database').length === 0) {
-				$('.mobile-nav .slicknav_nav').append('<li class="mobile-menu-database"><a href="https://sn1325.org/" target="_blank" rel="noopener noreferrer">Base de données SN1325</a></li>');
+		/* Menu mobile : panneau plein écran (balisage dans headerPage.php) */
+		(function() {
+			var toggle = document.querySelector('.mobile-menu-toggle');
+			var panel = document.getElementById('mobile-menu');
+			var backdrop = document.querySelector('.mobile-menu-backdrop');
+			if (!toggle || !panel) { return; }
+
+			function focusables() {
+				return Array.prototype.filter.call(
+					panel.querySelectorAll('a[href], button:not([disabled])'),
+					function(el) { return el.offsetParent !== null; }
+				);
 			}
-		}
+
+			function openMenu() {
+				panel.hidden = false;
+				if (backdrop) { backdrop.hidden = false; }
+				document.documentElement.classList.add('mobile-menu-open');
+				toggle.setAttribute('aria-expanded', 'true');
+				window.requestAnimationFrame(function() { panel.classList.add('is-open'); });
+				var first = panel.querySelector('.mobile-menu-close');
+				if (first) { first.focus(); }
+			}
+
+			function closeMenu(restoreFocus) {
+				panel.classList.remove('is-open');
+				document.documentElement.classList.remove('mobile-menu-open');
+				toggle.setAttribute('aria-expanded', 'false');
+				panel.hidden = true;
+				if (backdrop) { backdrop.hidden = true; }
+				if (restoreFocus !== false) { toggle.focus(); }
+			}
+
+			toggle.addEventListener('click', openMenu);
+
+			Array.prototype.forEach.call(document.querySelectorAll('[data-mobile-menu-close]'), function(el) {
+				el.addEventListener('click', function() { closeMenu(); });
+			});
+
+			// Sous-menus en accordéon
+			Array.prototype.forEach.call(panel.querySelectorAll('.mobile-menu-expand'), function(btn) {
+				btn.addEventListener('click', function() {
+					var sub = document.getElementById(btn.getAttribute('aria-controls'));
+					var open = btn.getAttribute('aria-expanded') === 'true';
+					btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+					if (sub) { sub.hidden = open; }
+				});
+			});
+
+			// Échap pour fermer, Tab reste dans le panneau
+			document.addEventListener('keydown', function(e) {
+				if (panel.hidden) { return; }
+				if (e.key === 'Escape') { closeMenu(); return; }
+				if (e.key === 'Tab') {
+					var items = focusables();
+					if (!items.length) { return; }
+					var first = items[0], last = items[items.length - 1];
+					if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+					else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+				}
+			});
+
+			// Repasser en grand écran ferme le panneau
+			window.addEventListener('resize', function() {
+				if (!panel.hidden && window.innerWidth >= 992) { closeMenu(false); }
+			});
+		})();
 
 		/* Carrousels */
 		if (typeof $.fn.owlCarousel === 'function') {
