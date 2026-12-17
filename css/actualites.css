@@ -7,7 +7,7 @@
 
 .news-index-hero,
 .article-header {
-  background: #10233f;
+  background: var(--color-navy);
   color: #fff;
   padding: 72px 0 58px !important;
 }
@@ -116,7 +116,7 @@
 .section-heading h2,
 .news-card h3 {
   margin: 0;
-  color: #10233f;
+  color: var(--color-navy);
   line-height: 1.22;
   letter-spacing: 0;
 }
@@ -172,7 +172,7 @@
 }
 
 .read-link:hover {
-  color: #10233f;
+  color: var(--color-navy);
 }
 
 .news-share {
@@ -230,7 +230,7 @@
   min-width: 82px;
   padding: 5px 8px;
   border-radius: 6px;
-  background: #10233f;
+  background: var(--color-navy);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -316,7 +316,7 @@
 .empty-state h1,
 .empty-state h2 {
   margin: 12px 0 0;
-  color: #10233f;
+  color: var(--color-navy);
   font-size: 2rem;
   line-height: 1.2;
 }
@@ -393,7 +393,7 @@
 .article-content h2,
 .article-content h3,
 .article-content h4 {
-  color: #10233f;
+  color: var(--color-navy);
   line-height: 1.25;
   letter-spacing: 0;
 }

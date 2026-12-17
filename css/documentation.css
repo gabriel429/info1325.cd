@@ -131,7 +131,7 @@
 .overview-card strong {
   display: block;
   margin-bottom: 10px;
-  color: #12304f;
+  color: var(--color-navy);
   font-size: 1.5rem;
   line-height: 1.08;
 }
@@ -158,7 +158,7 @@
 .lead-copy h2,
 .section-heading h3 {
   margin: 0 0 12px;
-  color: #12304f;
+  color: var(--color-navy);
   font-size: clamp(1.9rem, 3vw, 2.5rem);
   line-height: 1.08;
   letter-spacing: -0.04em;
@@ -191,7 +191,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #00a7d6;
+  background: var(--color-primary);
 }
 
 .featured-docs {
@@ -224,13 +224,13 @@
   width: fit-content;
   background: rgba(15, 99, 173, 0.08);
   border-color: rgba(15, 99, 173, 0.12);
-  color: #0f63ad;
+  color: var(--color-primary-hover);
 }
 
 .featured-body h3,
 .doc-title {
   margin: 0;
-  color: #12304f;
+  color: var(--color-navy);
   font-size: 1.15rem;
   line-height: 1.35;
 }
@@ -284,7 +284,7 @@
 }
 
 .doc-meta {
-  color: #0f63ad;
+  color: var(--color-primary-hover);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -309,7 +309,7 @@
 
 .featured-actions .btn-primary,
 .doc-actions .btn-primary {
-  background: linear-gradient(135deg, #0f63ad, #00a7d6);
+  background: linear-gradient(135deg, var(--color-navy-soft), var(--color-primary));
   color: #fff;
   box-shadow: 0 16px 30px rgba(15, 99, 173, 0.2);
 }
@@ -317,7 +317,7 @@
 .featured-actions .btn-outline-primary,
 .doc-actions .btn-outline-primary {
   background: rgba(15, 99, 173, 0.08);
-  color: #0f63ad;
+  color: var(--color-primary-hover);
   border: 1px solid rgba(15, 99, 173, 0.12);
 }
 

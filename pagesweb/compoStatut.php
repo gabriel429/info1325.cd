@@ -27,7 +27,9 @@ for ($i=1;$i<=4;$i++) {
     if (!isset($facts[$i])) $facts[$i] = ['value'=>$defaults[$i]['value'],'text'=>$defaults[$i]['text']];
 }
 ?>
- <h2> Selon le rapport pays SN1325 2025</h2>
+<div class="container">
+    <h2 class="fun-facts-heading">Selon le rapport pays SN1325 2025</h2>
+</div>
         <div id="fun-facts" class="fun-facts section overlay">
             <div class="container">
                 <div class="row">

@@ -87,7 +87,7 @@ body {
   padding: 8px 14px;
   border-radius: 999px;
   background: rgba(15, 99, 173, 0.08);
-  color: #0f63ad;
+  color: var(--color-primary-hover);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -97,7 +97,7 @@ body {
 .overview-card strong {
   display: block;
   margin-bottom: 10px;
-  color: #12304f;
+  color: var(--color-navy);
   font-size: 1.45rem;
 }
 
@@ -123,7 +123,7 @@ body {
 .gallery-filters-header h2,
 .gallery-empty h3 {
   margin: 0 0 12px;
-  color: #12304f;
+  color: var(--color-navy);
   font-size: clamp(1.8rem, 2.8vw, 2.5rem);
   line-height: 1.08;
 }
@@ -153,7 +153,7 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #0f63ad, #00a7d6);
+  background: linear-gradient(135deg, var(--color-navy-soft), var(--color-primary));
 }
 
 .gallery-filters-panel {
@@ -182,7 +182,7 @@ body {
   border-radius: 999px;
   background: rgba(15, 99, 173, 0.06);
   border: 1px solid rgba(15, 99, 173, 0.12);
-  color: #12304f;
+  color: var(--color-navy);
   font-weight: 700;
   text-decoration: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -197,14 +197,14 @@ body {
   padding: 0 8px;
   border-radius: 999px;
   background: rgba(18, 48, 79, 0.08);
-  color: #0f63ad;
+  color: var(--color-primary-hover);
   font-size: 12px;
 }
 
 .filter-btn:hover,
 .filter-btn:focus,
 .filter-btn.active {
-  background: linear-gradient(135deg, #0f63ad, #00a7d6);
+  background: linear-gradient(135deg, var(--color-navy-soft), var(--color-primary));
   border-color: transparent;
   box-shadow: 0 18px 34px rgba(15, 99, 173, 0.2);
   color: #fff;
@@ -271,7 +271,7 @@ body {
 
 .gallery-body h3 {
   margin: 0 0 8px;
-  color: #12304f;
+  color: var(--color-navy);
   font-size: 1.05rem;
   line-height: 1.4;
 }

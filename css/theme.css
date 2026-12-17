@@ -1,0 +1,379 @@
+/* =====================================================================
+   SN1325 — Thème du site public
+   Source unique des couleurs, de la typographie et des composants de base.
+   Chargé après bootstrap / normalize / style / responsive et AVANT le CSS
+   propre à chaque page : une page peut donc affiner un composant sans
+   recourir à !important.
+   ===================================================================== */
+
+:root {
+  /* --- Palette institutionnelle ------------------------------------ */
+  --color-navy: #0f2742;          /* fonds sombres : hero, pied de page, bandeaux */
+  --color-navy-soft: #183a5e;     /* dégradés et survols sur fond sombre */
+  --color-primary: #164e87;       /* liens, boutons (contraste 8.5:1 sur blanc) */
+  --color-primary-rgb: 22, 78, 135;
+  --color-primary-hover: #0f3a66;
+  --color-primary-soft: #e7eef7;  /* fonds de pastilles, survols légers */
+  --color-accent: #f2b84b;        /* or : accents sur fond sombre uniquement */
+  --color-accent-soft: #ffd166;
+
+  --color-ink: #1d2430;           /* texte principal */
+  --color-muted: #5a6575;         /* texte secondaire (contraste 5.9:1) */
+  --color-surface: #ffffff;
+  --color-surface-alt: #f5f7fb;   /* sections alternées */
+  --color-border: #e3e8ef;
+
+  --color-success: #1e7a4c;
+  --color-danger: #b42318;
+
+  /* --- Typographie ------------------------------------------------- */
+  --font-heading: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* --- Formes et effets -------------------------------------------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(15, 39, 66, 0.08);
+  --shadow-md: 0 6px 18px rgba(15, 39, 66, 0.08);
+  --shadow-lg: 0 14px 34px rgba(15, 39, 66, 0.12);
+  --duration-short: 200ms;
+  --duration-medium: 300ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+
+  /* --- Alias de compatibilité (anciens noms encore utilisés par les CSS de page) --- */
+  --primary: var(--color-primary);
+  --on-primary: #ffffff;
+  --secondary: var(--color-primary-hover);
+  --tertiary: var(--color-navy-soft);
+  --accent: var(--color-primary);
+  --text-dark: var(--color-ink);
+  --text-color: var(--color-ink);
+  --text-muted: var(--color-muted);
+  --on-background: var(--color-ink);
+  --on-surface: var(--color-ink);
+  --on-surface-variant: var(--color-muted);
+  --surface: var(--color-surface);
+  --background: var(--color-surface);
+  --border: var(--color-border);
+  --outline-variant: var(--color-border);
+  --radius: var(--radius-md);
+  --elevation-1: var(--shadow-sm);
+  --elevation-2: var(--shadow-md);
+  --elevation-3: var(--shadow-lg);
+  --elevation-4: var(--shadow-lg);
+  --font-main: var(--font-body);
+  --h1-desktop: 48px;
+}
+
+/* =====================================================================
+   Base
+   ===================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+h1 { font-size: 2.75rem; }
+h2 { font-size: 2.25rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1.125rem; }
+
+@media (max-width: 576px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+}
+
+p {
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-short) var(--easing-standard);
+}
+
+a:hover,
+a:focus {
+  color: var(--color-primary-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.lead {
+  font-size: 20px;
+  font-weight: 300;
+  color: #ffffff;
+}
+
+/* Largeur de contenu du site : 1200 px (Bootstrap 4 s'arrête à 1140 px) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* Rythme vertical commun (anciennement dans un <style> de headerPage.php).
+   Les !important restent tant que les CSS de page imposent leurs propres
+   marges : ils seront retirés lors de la refonte des sections. */
+section, .section, .section-padding {
+  padding-top: 30px !important;
+  padding-bottom: 30px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* =====================================================================
+   Boutons
+   ===================================================================== */
+.btn,
+.btn-primary {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  box-shadow: none;
+  text-shadow: none;
+  text-decoration: none;
+}
+
+.btn:hover,
+.btn:focus,
+.btn-primary:hover,
+.btn-primary:focus,
+.btn:not(:disabled):not(.disabled):active {
+  color: #fff;
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  box-shadow: none;
+  text-decoration: none;
+}
+
+/* Effet de balayage Mediplus : remplacé par un simple changement de fond */
+.btn::before,
+.btn::after {
+  display: none;
+}
+
+.btn-outline-primary,
+.btn.btn-outline-primary {
+  color: var(--color-primary);
+  background: transparent;
+  border-color: var(--color-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn.btn-outline-primary:hover,
+.btn.btn-outline-primary:focus {
+  color: #fff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn:disabled,
+.btn.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =====================================================================
+   Cartes et formulaires
+   ===================================================================== */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: var(--color-ink);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.15);
+  outline: none;
+}
+
+/* =====================================================================
+   Pied de page
+   ===================================================================== */
+footer.footer {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  background: var(--color-navy);
+  color: #fff;
+}
+
+footer.footer .footer-top {
+  position: relative;
+  padding: 80px 0 50px;
+  border-bottom: none;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+footer.footer .footer-top::before {
+  display: none;
+}
+
+footer.footer .single-footer {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 20px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+footer.footer .single-footer h2 {
+  position: relative;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  padding: 0 0 16px;
+  border: none;
+  cursor: default;
+}
+
+footer.footer .single-footer h2::before {
+  display: block;
+  position: absolute;
+  content: "";
+  left: 0;
+  bottom: 0;
+  width: 50px;
+  height: 3px;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+footer.footer .single-footer h2::after {
+  display: none;
+  content: none;
+}
+
+footer.footer .single-footer p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+footer.footer .single-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+footer.footer .single-footer a:hover,
+footer.footer .single-footer a:focus {
+  color: var(--color-accent);
+}
+
+footer.footer .single-footer .social li a:hover,
+footer.footer .single-footer .social li a:focus {
+  color: var(--color-navy);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+footer.footer .single-footer.f-link li {
+  display: block;
+  margin-bottom: 12px;
+}
+
+footer.footer .single-footer.f-link li:last-child {
+  margin: 0;
+}
+
+footer.footer .single-footer.f-link li a {
+  display: block;
+  padding-left: 0;
+  font-weight: 400;
+  text-transform: none;
+  transition: color var(--duration-short), padding var(--duration-short);
+}
+
+footer.footer .single-footer.f-link li a i {
+  margin-right: 10px;
+}
+
+footer.footer .single-footer.f-link li a:hover {
+  padding-left: 8px;
+}
+
+footer.footer .copyright {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 24px 0;
+  margin-top: 0;
+  border-top: none;
+}
+
+footer.footer .copyright-content {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  text-align: center;
+}
+
+footer.footer .copyright-content p {
+  margin: 0;
+  color: inherit;
+}
+
+footer.footer .copyright-content a {
+  color: #fff;
+}
+
+/* =====================================================================
+   Accessibilité : respect de la préférence « réduire les animations »
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

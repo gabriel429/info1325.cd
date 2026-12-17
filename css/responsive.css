@@ -79,7 +79,7 @@ Version:	1.1
 .header .top-contact li {
 	display: inline-block;
 	margin-right: 0;
-	color: #2C2D3F;
+	color: var(--color-navy);
 	font-size: 13px;
 }
 .header .top-contact {
@@ -615,7 +615,7 @@ body {
 	position: absolute;
 	inset: 1px;
 	border-radius: 15px;
-	background: linear-gradient(135deg, rgba(26, 118, 209, 0.14) 0%, rgba(18, 58, 99, 0.04) 100%);
+	background: linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.14) 0%, rgba(18, 58, 99, 0.04) 100%);
 	pointer-events: none;
 }
 .slicknav_btn .slicknav_icon {
@@ -632,7 +632,7 @@ body {
 /* Barres du hamburger */
 .slicknav_menu .slicknav_icon-bar {
 	display: block;
-	background: linear-gradient(90deg, #123a63 0%, #1A76D1 100%);
+	background: linear-gradient(90deg, var(--color-navy-soft) 0%, var(--color-primary) 100%);
 	width: 22px;
 	height: 2.5px;
 	border-radius: 999px;
@@ -644,12 +644,12 @@ body {
 .slicknav_btn:hover,
 .slicknav_btn:focus {
 	background: linear-gradient(180deg, #ffffff 0%, #edf5fc 100%);
-	border-color: rgba(26, 118, 209, 0.22);
+	border-color: rgba(var(--color-primary-rgb), 0.22);
 	box-shadow: 0 14px 32px rgba(12, 34, 58, 0.18);
 	transform: translateY(-1px);
 }
 .slicknav_btn.slicknav_open {
-	background: linear-gradient(135deg, #123a63 0%, #1A76D1 100%);
+	background: linear-gradient(135deg, var(--color-navy-soft) 0%, var(--color-primary) 100%);
 	border-color: rgba(18, 58, 99, 0.18);
 	box-shadow: 0 16px 36px rgba(12, 34, 58, 0.24);
 }
@@ -685,7 +685,7 @@ body {
 	margin: 0;
 	padding: 14px;
 	font-size: .875em;
-	color: #2C2D3F;
+	color: var(--color-navy);
 	clear: both;
 	overflow-x: hidden;
 	overflow-y: auto;
@@ -709,10 +709,10 @@ body {
 	border-bottom: 1px solid rgba(18, 58, 99, 0.08);
 }
 .slicknav_nav .mobile-menu-database a {
-	color: #123a63;
+	color: var(--color-navy-soft);
 	font-weight: 700;
-	background: linear-gradient(135deg, rgba(26, 118, 209, 0.14) 0%, rgba(18, 58, 99, 0.06) 100%);
-	border: 1px solid rgba(26, 118, 209, 0.12);
+	background: linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.14) 0%, rgba(18, 58, 99, 0.06) 100%);
+	border: 1px solid rgba(var(--color-primary-rgb), 0.12);
 	border-radius: 16px;
 	margin-top: 6px;
 }
@@ -744,13 +744,13 @@ body {
 }
 .slicknav_nav li.active > a,
 .slicknav_nav li.active > .slicknav_row {
-	background: linear-gradient(90deg, rgba(26, 118, 209, 0.16) 0%, rgba(26, 118, 209, 0.05) 100%);
-	color: #123a63;
+	background: linear-gradient(90deg, rgba(var(--color-primary-rgb), 0.16) 0%, rgba(var(--color-primary-rgb), 0.05) 100%);
+	color: var(--color-navy-soft);
 	font-weight: 700;
-	border-color: rgba(26, 118, 209, 0.1);
+	border-color: rgba(var(--color-primary-rgb), 0.1);
 }
 .slicknav_nav li:hover a {
-	color: #123a63;
+	color: var(--color-navy-soft);
 	background: rgba(18, 58, 99, 0.06);
 	border-color: rgba(18, 58, 99, 0.06);
 }
@@ -762,7 +762,7 @@ body {
 	font-size: 13px;
 }
 .slicknav_nav li .dropdown li a:hover {
-	color: #123a63;
+	color: var(--color-navy-soft);
 }
 .slicknav_nav li .slicknav_item {
 	background: transparent;
@@ -781,7 +781,7 @@ body {
 	border: 1px solid transparent;
 }
 .slicknav_nav .slicknav_arrow {
-	color: #123a63;
+	color: var(--color-navy-soft);
 	font-size: 12px;
 	width: 24px;
 	height: 24px;
@@ -793,14 +793,14 @@ body {
 	flex-shrink: 0;
 }
 .slicknav_nav li:hover .slicknav_arrow {
-	color: #123a63;
+	color: var(--color-navy-soft);
 }
 .slicknav_nav .slicknav_open > .slicknav_row {
 	background: rgba(18, 58, 99, 0.06);
 	border-color: rgba(18, 58, 99, 0.08);
 }
 .slicknav_nav .slicknav_open > .slicknav_row .slicknav_arrow {
-	background: #123a63;
+	background: var(--color-navy-soft);
 	color: #ffffff;
 }
 .header .main-menu {

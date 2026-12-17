@@ -131,7 +131,7 @@ $headerSocialLinks = [
 ?>
 <!doctype html>
 
-<html class="no-js" lang="zxx">
+<html class="no-js" lang="fr">
 
     <head>
 
@@ -141,11 +141,7 @@ $headerSocialLinks = [
 
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-		<meta name="keywords" content="Site keywords here">
-
 		<meta name="description" content="<?= meta_escape($metaDescription) ?>">
-
-		<meta name='copyright' content=''>
 
 		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
@@ -193,94 +189,32 @@ $headerSocialLinks = [
 
 		
 
-		<!-- Google Fonts -->
+		<!-- Google Fonts : Poppins pour les titres (le texte courant utilise la police système) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-		<link href="https://fonts.googleapis.com/css?family=Poppins:200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" rel="stylesheet">
-
-<!-- Bootstrap CSS -->
-
+		<!-- Bibliothèques -->
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'bootstrap.min.css') ?>">
-
-		<!-- Nice Select CSS -->
-
-		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'nice-select.css') ?>">
-
-		<!-- Font Awesome CSS -->
-
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'font-awesome.min.css') ?>">
-
-		<!-- icofont CSS -->
-
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'icofont.css') ?>">
-
-        
-			<?php
-			// Debug helper: show resolved CSS paths and whether files exist on server
-			// Only output debug comments when DEBUG_ASSETS is enabled.
-			$s1 = rtrim(ROOT_DIR, '/') . '/css/style.css';
-			$s2 = rtrim(ROOT_DIR, '/') . '/css/responsive.css';
-			if (defined('DEBUG_ASSETS') && DEBUG_ASSETS) {
-			    echo "<!-- ASSET_DEBUG: style=" . htmlspecialchars(CSS_DIR . 'style.css', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . " exists=" . (file_exists($s1) ? '1' : '0') . " -->\n";
-			    echo "<!-- ASSET_DEBUG: responsive=" . htmlspecialchars(CSS_DIR . 'responsive.css', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . " exists=" . (file_exists($s2) ? '1' : '0') . " -->\n";
-			}
-			?>
-		<!-- Slicknav -->
-
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'slicknav.min.css') ?>">
-
-		<!-- Owl Carousel CSS -->
-
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'owl-carousel.css') ?>">
-
-		<!-- Datepicker CSS -->
-
-		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'datepicker.css') ?>">
-
-		<!-- Animate CSS -->
-
-		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'animate.min.css') ?>">
-
-		<!-- Magnific Popup CSS -->
-
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'magnific-popup.css') ?>">
 
-		
-
-		<!-- Medipro CSS -->
-
+		<!-- Base héritée du template -->
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'normalize.css') ?>">
-
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'style.css') ?>">
-
 		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'responsive.css') ?>">
-		<!-- Theme overrides: CareMed-inspired variables (applies site-wide) -->
-		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'caremed-variables.css') ?>">
-		<!-- Material Design 3 Global Styles -->
-		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'material-design-global.css') ?>">
+
+		<!-- Thème SN1325 : variables, base, boutons, pied de page, puis composants partagés -->
+		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'theme.css') ?>">
+		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'components.css') ?>">
+
+		<!-- CSS propre à la page -->
 		<?php if (!empty($pageCss)) : ?>
 			<link rel="stylesheet" href="<?= asset_url($pageCss) ?>">
 		<?php endif; ?>
-		<!-- Override global pour tous les boutons - charge en dernier -->
-		<link rel="stylesheet" href="<?= asset_url(CSS_DIR . 'buttons-override.css') ?>">
-
-		<style>
-			/* Réduction des grands espaces entre sections pour la page d'accueil */
-			.breadcrumbs-ac {
-				background-image: url('../img/actualites/1762163084_rt.png');
-				background-size: cover;
-				background-position: center;
-				background-repeat: no-repeat;
-				position: relative;
-				padding: 40px 0px; /* réduit de 120px à 40px */
-			}
-			/* règle globale plus serrée pour les sections */
-			section, .section, .section-padding {
-				padding-top: 30px !important;
-				padding-bottom: 30px !important;
-				margin-top: 0 !important;
-				margin-bottom: 0 !important;
-			}
-		</style>
 
 		
 
@@ -361,12 +295,22 @@ $headerSocialLinks = [
 							<?php endforeach; ?>
 						</ul>
 
+						<?php
+						// Coordonnées issues des réglages (Administration > Paramètres).
+						// Le téléphone n'est affiché que s'il est réellement renseigné.
+						$topbarEmail = function_exists('get_contact_email') ? trim((string)get_contact_email()) : 'contact@sn1325.cd';
+						$topbarPhone = function_exists('get_setting') ? trim((string)get_setting('contact_phone', '')) : '';
+						if (strpos($topbarPhone, '*') !== false) {
+							$topbarPhone = '';
+						}
+						?>
 						<ul class="top-contact">
-
-							<li><i class="fa fa-phone"></i>+243 *** *** ***</li>
-
-							<li><i class="fa fa-envelope"></i><a href="mailto:lapiardidier561@gmail.com">Secretariat1325</a></li>
-
+							<?php if ($topbarPhone !== ''): ?>
+								<li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:<?= meta_escape(preg_replace('/[^0-9+]/', '', $topbarPhone)) ?>"><?= meta_escape($topbarPhone) ?></a></li>
+							<?php endif; ?>
+							<?php if ($topbarEmail !== ''): ?>
+								<li><i class="fa fa-envelope" aria-hidden="true"></i><a href="mailto:<?= meta_escape($topbarEmail) ?>"><?= meta_escape($topbarEmail) ?></a></li>
+							<?php endif; ?>
 						</ul>
 
 					</div>
@@ -394,7 +338,7 @@ $headerSocialLinks = [
 								<div class="logo">
 
 									<a href="https://info1325.cd/">
-										<img src="<?= IMG_DIR ?>logoMingenre02.png" alt="logo" class="logo-img">
+										<img src="<?= IMG_DIR ?>logoMingenre02.png" alt="Ministère du Genre, Famille et Enfant – Secrétariat National Permanent 1325" class="logo-img">
 									</a>
 
 								</div>

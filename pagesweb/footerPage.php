@@ -222,92 +222,14 @@
 
 
 
-<!-- jquery Min JS -->
-
+<!-- Scripts du site public : uniquement ce qui est utilisé par main.js -->
 <script src="<?= asset_url(JS_DIR . 'jquery.min.js') ?>"></script>
-
-<!-- jquery Migrate JS -->
-
+<!-- jQuery Migrate : requis par owl-carousel (utilise .andSelf(), retiré de jQuery 3) -->
 <script src="<?= asset_url(JS_DIR . 'jquery-migrate-3.0.0.js') ?>"></script>
-
-<!-- jquery Ui JS -->
-
-<script src="<?= asset_url(JS_DIR . 'jquery-ui.min.js') ?>"></script>
-
-<!-- Easing JS -->
-
-<script src="<?= asset_url(JS_DIR . 'easing.js') ?>"></script>
-
-<!-- Color JS -->
-
-<script src="<?= asset_url(JS_DIR . 'colors.js') ?>"></script>
-
-<!-- Popper JS -->
-
-<script src="<?= asset_url(JS_DIR . 'popper.min.js') ?>"></script>
-
-<!-- Bootstrap Datepicker JS -->
-
-<script src="<?= asset_url(JS_DIR . 'bootstrap-datepicker.js') ?>"></script>
-
-<!-- Jquery Nav JS -->
-
-<script src="<?= asset_url(JS_DIR . 'jquery.nav.js') ?>"></script>
-
-<!-- Slicknav JS -->
-
 <script src="<?= asset_url(JS_DIR . 'slicknav.min.js') ?>"></script>
-
-<!-- ScrollUp JS -->
-
 <script src="<?= asset_url(JS_DIR . 'jquery.scrollUp.min.js') ?>"></script>
-
-<!-- Niceselect JS -->
-
-<script src="<?= asset_url(JS_DIR . 'niceselect.js') ?>"></script>
-
-<!-- Tilt Jquery JS -->
-
-<script src="<?= asset_url(JS_DIR . 'tilt.jquery.min.js') ?>"></script>
-
-<!-- Owl Carousel JS -->
-
 <script src="<?= asset_url(JS_DIR . 'owl-carousel.js') ?>"></script>
-
-<!-- counterup JS -->
-
-<script src="<?= asset_url(JS_DIR . 'jquery.counterup.min.js') ?>"></script>
-
-<!-- Steller JS -->
-
-<script src="<?= asset_url(JS_DIR . 'steller.js') ?>"></script>
-
-<!-- Wow JS -->
-
-<script src="<?= asset_url(JS_DIR . 'wow.min.js') ?>"></script>
-
-<!-- Magnific Popup JS -->
-
 <script src="<?= asset_url(JS_DIR . 'jquery.magnific-popup.min.js') ?>"></script>
-
-<!-- Counter Up CDN JS -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/2.0.3/waypoints.min.js"></script>
-
-<!-- Bootstrap JS -->
-
-<script src="<?= asset_url(JS_DIR . 'bootstrap.min.js') ?>"></script>
-
-<!-- Main JS -->
-<!-- GMaps JS (doit être chargé avant les scripts qui utilisent `GMaps`) -->
-<!-- Google Maps API (remplacez YOUR_API_KEY par votre clé) -->
-<?php if(!empty($INCLUDE_GOOGLE_MAPS)) : ?>
-    <!-- Load Google Maps API asynchronously; set a valid API key in a secure config -->
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
-    <script src="<?= asset_url(JS_DIR . 'gmaps.min.js') ?>"></script>
-    <script src="<?= asset_url(JS_DIR . 'map-active.js') ?>"></script>
-<?php endif; ?>
-
 <script src="<?= asset_url(JS_DIR . 'main.js') ?>"></script>
 
 </body>

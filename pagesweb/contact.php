@@ -100,8 +100,15 @@
 								<div class="info-card">
 									<i class="icofont icofont-ui-call"></i>
 									<div>
-										<h5>+(243) *** *** ***</h5>
-										<p>secretariat@info1325.cd</p>
+										<?php // Coordonnées issues des réglages, préparées par headerPage.php ?>
+										<?php if (!empty($topbarPhone)): ?>
+											<h5><a href="tel:<?= htmlspecialchars(preg_replace('/[^0-9+]/', '', $topbarPhone), ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($topbarPhone, ENT_QUOTES, 'UTF-8') ?></a></h5>
+										<?php else: ?>
+											<h5>Écrivez-nous</h5>
+										<?php endif; ?>
+										<?php if (!empty($topbarEmail)): ?>
+											<p><a href="mailto:<?= htmlspecialchars($topbarEmail, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($topbarEmail, ENT_QUOTES, 'UTF-8') ?></a></p>
+										<?php endif; ?>
 									</div>
 								</div>
 								<div class="info-card">

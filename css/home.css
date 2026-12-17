@@ -354,7 +354,7 @@ body {
 .institutional-copy h2 {
   max-width: 760px;
   margin: 0;
-  color: #10233f;
+  color: var(--color-navy);
   font-size: 40px;
   font-weight: 800;
   line-height: 1.12;
@@ -403,7 +403,7 @@ body {
   padding: 0 16px;
   border-radius: 6px;
   border: 1px solid #d6dfe9;
-  color: #10233f;
+  color: var(--color-navy);
   background: #fff;
   font-weight: 800;
   text-decoration: none;
@@ -411,8 +411,8 @@ body {
 }
 
 .institutional-actions a:first-child {
-  background: #10233f;
-  border-color: #10233f;
+  background: var(--color-navy);
+  border-color: var(--color-navy);
   color: #fff;
 }
 
@@ -467,11 +467,11 @@ body {
 .schedule .single-schedule .single-content p,
 .schedule .single-schedule .single-content .time-sidual li,
 .schedule .single-schedule .single-content a {
-  color: #12304f;
+  color: var(--color-navy);
 }
 
 .schedule .single-schedule .single-content a::before {
-  background: #0f63ad;
+  background: var(--color-primary-hover);
 }
 
 .schedule .single-schedule .icon {
@@ -486,7 +486,7 @@ body {
 }
 
 .schedule .single-schedule .icon i {
-  color: #0f63ad;
+  color: var(--color-primary-hover);
   font-size: 24px;
 }
 
@@ -497,7 +497,7 @@ body {
 .portfolio .section-title h2,
 .blog .section-title h2,
 .axes .section-title h2 {
-  color: #12304f;
+  color: var(--color-navy);
 }
 
 .schedule .single-schedule p,
@@ -509,7 +509,7 @@ body {
 
 .schedule .single-schedule a,
 .blog .single-news .news-content h2 a:hover {
-  color: #0f63ad;
+  color: var(--color-primary-hover);
 }
 
 .blog.section,
@@ -554,7 +554,7 @@ body {
   padding: 7px 11px;
   border-radius: 999px;
   background: rgba(15, 99, 173, 0.08);
-  color: #0f63ad;
+  color: var(--color-primary-hover);
   font-weight: 700;
 }
 
@@ -567,11 +567,9 @@ body {
   padding: 20px 0 34px;
 }
 
-body > h2:first-of-type {
-  max-width: 1140px;
+.fun-facts-heading {
   margin: 0 auto 18px;
-  padding: 0 15px;
-  color: #12304f;
+  color: var(--color-navy);
   font-size: 40px;
   line-height: 1.08;
   font-weight: 800;
@@ -580,6 +578,19 @@ body > h2:first-of-type {
 
 .fun-facts.section.overlay {
   background: transparent;
+}
+
+/* Espacement entre les cartes de chiffres lorsqu'elles passent à la ligne */
+@media (max-width: 991px) {
+  .fun-facts .row > [class*="col-"] {
+    margin-bottom: 20px;
+  }
+}
+
+/* Bandeau des chiffres clés : marine plein (le voile bleu à 80 % paraissait délavé) */
+.fun-facts.section.overlay::before {
+  background: var(--color-navy);
+  opacity: 1;
 }
 
 .fun-facts .single-fun {
@@ -596,7 +607,7 @@ body > h2:first-of-type {
 }
 
 .fun-facts .single-fun .counter {
-  color: #0f63ad;
+  color: var(--color-primary-hover);
   font-size: 44px;
   font-weight: 800;
 }

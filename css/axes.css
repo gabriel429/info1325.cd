@@ -78,7 +78,7 @@ body {
 .axes-detail h2,
 .axes-detail h3,
 .objective-card h3 {
-  color: #12304f;
+  color: var(--color-navy);
 }
 
 .axes-topbar-card h2 {
@@ -120,7 +120,7 @@ body {
 .axes-map .node {
   cursor: pointer;
   fill: rgba(255, 255, 255, 0.98);
-  stroke: #0f63ad;
+  stroke: var(--color-primary-hover);
   stroke-width: 3px;
   transition: transform 0.2s ease, fill 0.2s ease, filter 0.2s ease;
   transform-box: fill-box;
@@ -141,7 +141,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 8px;
-  color: #12304f;
+  color: var(--color-navy);
   text-align: center;
   font-family: 'Poppins', Arial, sans-serif;
   font-size: 14px;
@@ -167,7 +167,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0f63ad, #00a7d6);
+  background: linear-gradient(135deg, var(--color-navy-soft), var(--color-primary));
   color: #fff;
   font-size: 24px;
   font-weight: 800;
@@ -202,7 +202,7 @@ body {
 .section-kicker,
 .objective-eyebrow {
   background: rgba(15, 99, 173, 0.08);
-  color: #0f63ad;
+  color: var(--color-primary-hover);
 }
 
 .axes-sidebar-list {
@@ -224,7 +224,7 @@ body {
 .axes-sidebar-link strong {
   display: block;
   margin-bottom: 6px;
-  color: #12304f;
+  color: var(--color-navy);
 }
 
 .axes-sidebar-link:hover,
@@ -248,7 +248,7 @@ body {
 .axes-context-panel strong {
   display: block;
   margin-bottom: 10px;
-  color: #12304f;
+  color: var(--color-navy);
   font-size: 1rem;
 }
 
@@ -256,7 +256,7 @@ body {
   margin: 24px 0 0;
   padding: 22px;
   background: linear-gradient(135deg, rgba(15, 99, 173, 0.06), rgba(0, 167, 214, 0.03));
-  border-left: 4px solid #0f63ad;
+  border-left: 4px solid var(--color-primary-hover);
   border-radius: 18px;
 }
 
@@ -283,7 +283,7 @@ body {
   content: '\2022';
   position: absolute;
   left: 4px;
-  color: #0f63ad;
+  color: var(--color-primary-hover);
   font-weight: 800;
 }
 

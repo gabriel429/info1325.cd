@@ -78,13 +78,13 @@ usort($galleryItems, static function ($left, $right): int {
                     <?php if (empty($galleryItems)): ?>
                         <?php
                         $staticGalleryImages = [
-                            ['file' => 'didier.jpg', 'label' => 'SN1325'],
-                            ['file' => 'snational132513.png', 'label' => 'SN1325'],
-                            ['file' => 'snational1325.png', 'label' => 'SN1325'],
-                            ['file' => 'snational132505.png', 'label' => 'SN1325'],
-                            ['file' => 'snational132506.png', 'label' => 'SN1325'],
-                            ['file' => 'snational132507.png', 'label' => 'SN1325'],
-                            ['file' => 'snational132508.png', 'label' => 'SN1325'],
+                            ['file' => 'secretariat/didier.jpg', 'label' => 'SN1325'],
+                            ['file' => 'secretariat/snational132513.jpg', 'label' => 'SN1325'],
+                            ['file' => 'secretariat/snational132504.jpg', 'label' => 'SN1325'],
+                            ['file' => 'secretariat/snational132505.jpg', 'label' => 'SN1325'],
+                            ['file' => 'secretariat/snational132506.jpg', 'label' => 'SN1325'],
+                            ['file' => 'secretariat/snational132507.jpg', 'label' => 'SN1325'],
+                            ['file' => 'secretariat/snational132508.jpg', 'label' => 'SN1325'],
                         ];
                         ?>
                         <?php foreach ($staticGalleryImages as $staticImage): ?>

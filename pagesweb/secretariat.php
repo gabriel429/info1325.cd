@@ -74,7 +74,7 @@
                                                         render_image_slider_from_dir($pageImgDirFs, '/\.(jpe?g|png|gif)$/i', $heroImgName, IMG_DIR . 'secretariat/', $heroFsPath);
                                                     } else {
                                                         // fallback: explicit list
-                                                        $sliderImages = ['didier.jpg', 'snational132503.png', 'snational132504.png', 'snational132505.png', 'snational132506.png', 'snational132507.png', 'snational132508.png', 'snational132510.png', 'snational132511.png', 'snational132513.png'];
+                                                        $sliderImages = ['secretariat/didier.jpg', 'secretariat/snational132503.jpg', 'secretariat/snational132504.jpg', 'secretariat/snational132505.jpg', 'secretariat/snational132506.jpg', 'secretariat/snational132507.jpg', 'secretariat/snational132508.jpg', 'secretariat/snational132510.jpg', 'secretariat/snational132511.jpg', 'secretariat/snational132513.jpg'];
                                                         $imgFsDir = __DIR__ . '/../img/';
                                                         render_image_slider($sliderImages, $heroImgName, IMG_DIR, $imgFsDir);
                                                     }
