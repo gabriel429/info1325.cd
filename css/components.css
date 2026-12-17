@@ -936,3 +936,62 @@ html.mobile-menu-open body {
     transition: none;
   }
 }
+
+/* =====================================================================
+   En-tête : bleu marine en haut de page, blanc au défilement
+   (.header.sticky est posé par main.js au-delà de 100 px)
+   ===================================================================== */
+.header .header-inner {
+  transition: background-color var(--duration-medium) var(--easing-standard),
+    box-shadow var(--duration-medium) var(--easing-standard);
+}
+
+.header:not(.sticky) .header-inner {
+  background: var(--color-navy);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.header .logo .logo-img--color,
+.header.sticky .logo .logo-img--light {
+  display: none;
+}
+
+.header.sticky .logo .logo-img--color {
+  display: block;
+}
+
+.header:not(.sticky) .nav.menu > li > a {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.header:not(.sticky) .nav.menu > li.active > a,
+.header:not(.sticky) .nav.menu > li:hover > a {
+  color: #fff;
+}
+
+.header:not(.sticky) .get-quote .btn {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-navy);
+}
+
+.header:not(.sticky) .get-quote .btn:hover,
+.header:not(.sticky) .get-quote .btn:focus {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-navy);
+}
+
+.header:not(.sticky) .mobile-menu-toggle {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.header:not(.sticky) .mobile-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.header.sticky .header-inner {
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 39, 66, 0.12);
+}

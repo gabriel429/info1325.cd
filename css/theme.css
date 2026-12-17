@@ -422,3 +422,21 @@ footer.footer .copyright-content a {
 .footer .footer-credits a:hover {
   color: var(--color-accent-soft);
 }
+
+/* Défilement : c'est la fenêtre qui doit défiler, pas <body>.
+   normalize.css impose html, body { height: 100% } et responsive.css ajoute
+   overflow-x: hidden aux deux sur mobile : <body> devenait le conteneur de
+   défilement, si bien que l'événement scroll de la fenêtre ne partait jamais
+   (en-tête qui ne change pas, bouton « haut de page » absent).
+   overflow-x: clip coupe le débordement sans créer de conteneur. */
+html,
+body {
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}

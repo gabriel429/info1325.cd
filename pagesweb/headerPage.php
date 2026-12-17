@@ -337,7 +337,8 @@ $headerSocialLinks = [
 								<div class="logo">
 
 									<a href="https://info1325.cd/">
-										<img src="<?= IMG_DIR ?>logoMingenre02.png" alt="Ministère du Genre, Famille et Enfant – Secrétariat National Permanent 1325" class="logo-img">
+										<img src="<?= IMG_DIR ?>logoMingenre03.png" alt="Ministère du Genre, Famille et Enfant – Secrétariat National Permanent 1325" class="logo-img logo-img--light">
+										<img src="<?= IMG_DIR ?>logoMingenre02.png" alt="" aria-hidden="true" class="logo-img logo-img--color">
 									</a>
 
 								</div>
