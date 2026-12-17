@@ -42,7 +42,7 @@ require_once $headerPath; // inclut le head et ouvre <body>
   <div class="container">
     <div class="site-page-heading">
       <span>Résolution</span>
-      <h1>RÉSOLUTION 1325</h1>
+      <h1>Résolution 1325</h1>
       <p class="lead">Cadre de référence, repères d’analyse et ressources documentaires pour la mise en œuvre de l’agenda Femmes, Paix et Sécurité en RDC.</p>
     </div>
   </div>
@@ -96,7 +96,7 @@ require_once $headerPath; // inclut le head et ouvre <body>
 <section class="doc-card open" data-doc-section id='i-introduction-g-n-rale'>
 
 
-<h2 class="doc-section-title">LA RÉSOLUTION 1325 À L’ÉCHELLE NATIONALE</h2>
+<h2 class="doc-section-title">La Résolution 1325 à l’échelle nationale</h2>
 
 <!-- Bouton de téléchargement du document R1325 ONU -->
 <!-- (Le bouton de téléchargement a été déplacé en bas de page) -->
@@ -119,7 +119,7 @@ require_once $headerPath; // inclut le head et ouvre <body>
 
 <section class="doc-card" data-doc-section id='ii-i'>
 
-<h2 class="doc-section-title">II. Introduction aux concepts   Objectifs   </h2>
+<h2 class="doc-section-title">II. Introduction aux concepts et objectifs</h2>
 
 <p class="doc-paragraph">7. La Résolution 1325 du Conseil de sécurité de  l’ONU sur les femmes, la paix et la  sécurité est un outil dont l’efficacité dépend de la capacité analytique à maîtriser les  dimensions sexospécifiques des conflits et de la paix. L’efficacité de la résolution 1325  dépend aussi de la capacité technique à ma îtriser et appliquer l’approche axée sur  l’égalité entre les sexes.   8. Répondre aux défis propres aux hommes et aux femmes en situation de conflit et de post conflit, exige une sensibilité et une écoute des réalités humaines vécues spécifiquement et différemment par chaque sexe. Cela exige ensuite une formation appropriée, nécessaire à la prise de décisions éclairées. Cela exige enfin des outils appropriés, des engagements fermes, des mesu res d’action, des mesures d’évaluation et  des mécanismes d’imputabilité.  9. Cette leçon a pour objectif principal de fournir une notion de base théorique et  pratique des éléments qui interfèrent lorsqu’on analyse une situation de conflit, de paix et de sécurité, du point de vue sexospécifique. Plus  que comprendre la théorie, la leçon vise  la compréhension des obligations d’acti on qui accompagnent la connaissance des  concepts.  Après lecture, les intéressés se ront en mesure de comprendre:    • Dans quelle mesure les rapports sociaux structurés par les valeurs dominantes,  en l’occurrence les valeurs patriarcal es, contribuent à la discrimination à  l’égard des femmes  •  Le bien fondé de l’analyse et de l’ approche différenciée selon les sexes,  particulièrement en matière de paix et de sécurité  • Comment intégrer le principe de l’égalité entre les sexes dans les programmes  humanitaires et dans les programmes lié s à la paix et à la reconstruction.     1.  Le genre ou la sexospécificité     10. Les disparités entre les hommes et les femmes sont une réalité mondiale, le  continent africain ne fait pa s exception. L’extrême pauvreté, le  faible statut social ainsi  que l’extrême violence dont les femmes sont particulièrement victimes en période de conflit, sont des prolongements des discrimina tions qu’elles vivent en temps de relative  normalité.  11. Malheureusement, l’absence d’analyse et de mise en contexte, contribue souvent à  la construction de stéréotypes  entretenus  par l’ambiguïté entre les causes et les  conséquences de la discrimination. Ces stéréoty pes tendent à justifier la vulnérabilité des  femmes sous l’angle des défaillances naturelles, plutôt que de me ttre l’accent sur les  facteurs socioculturels, les logiques, les idéologies et les pratiques réellement responsables de cet état de fait.    8</p>
 
@@ -135,7 +135,7 @@ require_once $headerPath; // inclut le head et ouvre <body>
 
 <section class="doc-card" data-doc-section id='iii-l'>
 
-<h2 class="doc-section-title">III. Les femmes, la paix et la sécurité : analyse des conflits africains et des défis  sexospécifiques afférents</h2>
+<h2 class="doc-section-title">III. Les femmes, la paix et la sécurité : analyse des conflits africains et des défis sexospécifiques afférents</h2>
 
 <p class="doc-paragraph">Objectifs    83. La notion de sécurité humaine a été redé finie en se basant sur la mutation des  conflits depuis la fin de la guerre froide, ainsi que sur les réalités vécues par les populations civiles. Cette f açon de voir a eu également un impact sur la manière  d’analyser les conflits violents.   84. Cette leçon a pour principal objectif de ramener le débat à l’échelle du continent africain. Les nombreux conflits armés qui s’y sont déroulés depuis la décolonisation ont révélé la profondeur de la fracture polit ique, sociale et écono mique provoquée par la  guerre civile. Les femmes et les enfants en ont été affectés de façon particulière, et la  nécessité d’une analyse sexospécifique de ces conflits se pose avec acuité.   Après lecture, les intéressés se ront en mesure de comprendre :  • Les dynamiques socioéconomiques et sociopolitiques des conflits en  Afrique  • Les dimensions sexospécifiques des conflits africains  • L’importance de renforcer le statut de la femme</p>
 

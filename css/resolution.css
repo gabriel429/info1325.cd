@@ -3,7 +3,7 @@
 body {
   background:
     radial-gradient(circle at top left, rgba(15, 99, 173, 0.08), transparent 32%),
-    linear-gradient(180deg, #f4f8fc 0%, #f8f3eb 100%);
+    linear-gradient(180deg, #f4f8fc 0%, var(--color-surface-alt) 100%);
 }
 
 .resolution-hero {
@@ -177,7 +177,10 @@ body {
   border-color: rgba(255, 255, 255, 0.08);
 }
 
-.emphasis-panel .aside-label,
+.emphasis-panel .aside-label {
+  color: var(--color-accent-soft);
+}
+
 .emphasis-panel h3,
 .emphasis-panel p,
 .sidebar-link {
@@ -230,9 +233,7 @@ body {
   background: radial-gradient(circle, rgba(0, 167, 214, 0.18), rgba(0, 167, 214, 0));
 }
 
-.overview-label,
-.section-kicker,
-.aside-label {
+.overview-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -504,9 +505,7 @@ body {
     padding: 48px 0 38px;
   }
 
-  .overview-label,
-  .section-kicker,
-  .aside-label {
+  .overview-label {
     font-size: 11px;
     letter-spacing: 0.1em;
   }

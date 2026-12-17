@@ -16,11 +16,21 @@
 .site-page-heading span {
   display: inline-flex;
   align-items: center;
-  color: #ffd166;
+  gap: 10px;
+  color: var(--color-accent-soft);
+  font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.site-page-heading span::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
 }
 
 .site-page-heading h1 {
@@ -571,7 +581,11 @@
   display: none;
 }
 
-.section-eyebrow {
+.section-eyebrow,
+.section-kicker,
+.eyebrow,
+.aside-label,
+.sidebar-label {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -584,7 +598,11 @@
   text-transform: uppercase;
 }
 
-.section-eyebrow::before {
+.section-eyebrow::before,
+.section-kicker::before,
+.eyebrow::before,
+.aside-label::before,
+.sidebar-label::before {
   content: "";
   width: 24px;
   height: 3px;

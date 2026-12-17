@@ -29,6 +29,22 @@
 }
 
 .index-heading span,
+.section-heading span {
+  gap: 10px;
+  font-family: var(--font-heading);
+  letter-spacing: 0.1em;
+}
+
+.index-heading span::before,
+.section-heading span::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.index-heading span,
 .article-meta span {
   color: #ffd166;
 }
@@ -261,9 +277,9 @@
 
 .section-heading {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 18px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   margin: 0 0 20px;
 }
 

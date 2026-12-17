@@ -1270,3 +1270,31 @@ body {
     border-radius: 18px;
   }
 }
+
+/* Actualités de l'accueil (ex-bloc <style> de compoActualite.php) */
+.single-news .news-head img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.single-news .news-body {
+  min-height: 220px;
+}
+
+.single-news .news-content .text {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: left;
+}
+
+.single-news .news-content h2 a {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: left;
+}

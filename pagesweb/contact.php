@@ -93,8 +93,8 @@
 								<span class="section-kicker">Coordonnées</span>
 								<h3>Secrétariat National 1325</h3>
 							</div>
-							<div class="map-embed" style="height:320px; border-radius:8px; overflow:hidden">
-								<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3978.5619295358747!2d15.297094775712122!3d-4.304897446378!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2scd!4v1770377691242!5m2!1sfr!2scd" width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+							<div class="map-embed">
+								<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3978.5619295358747!2d15.297094775712122!3d-4.304897446378!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2scd!4v1770377691242!5m2!1sfr!2scd" width="100%" height="320" title="Localisation du Secrétariat National 1325" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 							</div>
 							<div class="contact-cards">
 								<div class="info-card">

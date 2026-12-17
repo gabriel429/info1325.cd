@@ -48,7 +48,7 @@
   padding: 40px 0 84px;
   background:
     radial-gradient(circle at top left, rgba(15, 99, 173, 0.12), transparent 34%),
-    linear-gradient(180deg, #f5f9fd 0%, #fffdf8 42%, #f5f0e6 100%);
+    linear-gradient(180deg, #f5f9fd 0%, #f9fbfd 42%, var(--color-surface-alt) 100%);
 }
 
 .contact-area .container {
@@ -76,8 +76,7 @@
   padding: 22px 24px;
 }
 
-.overview-label,
-.section-kicker {
+.overview-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -225,6 +224,7 @@
 }
 
 .map-embed {
+  height: 320px;
   overflow: hidden;
   border-radius: 22px;
   border: 1px solid rgba(17, 82, 147, 0.09);
@@ -385,4 +385,9 @@
     border-radius: 14px;
     padding: 13px 15px;
   }
+}
+
+.map-embed iframe {
+  display: block;
+  border: 0;
 }

@@ -19,38 +19,6 @@ $actualites = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!-- Start Blog Area -->
 
-<style>
-.single-news .news-head img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    display: block;
-}
-.single-news .news-body {
-    min-height: 220px;
-}
-.single-news .news-content .text {
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-align: left;
-}
-.single-news .news-content .date {
-    font-size: .9rem;
-    color: #777;
-    margin-bottom: 8px;
-}
-.single-news .news-content h2 a {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-align: left;
-}
-</style>
-
 <section class="blog section" id="blog">
     <div class="container">
         <div class="row">

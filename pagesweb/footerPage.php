@@ -20,7 +20,7 @@
 
                         <p>
 
-                            <img src="<?= IMG_DIR ?>logoMingenre03.png" alt="Logo Ministère du Genre" style="max-width:140px; height:auto; display:block;">
+                            <img src="<?= IMG_DIR ?>logoMingenre03.png" alt="Logo Ministère du Genre" class="footer-logo">
 
                         </p>
 
@@ -138,7 +138,7 @@
 
                         </form>
 
-                        <div id="newsletter-msg" style="display:none;margin-top:10px;padding:8px 12px;border-radius:4px;font-size:13px;"></div>
+                        <div id="newsletter-msg" class="newsletter-msg" role="status" aria-live="polite" hidden></div>
 
                         <script>
                         document.getElementById('newsletterForm').addEventListener('submit', function(e) {
@@ -153,17 +153,15 @@
                             })
                             .then(function(r){ return r.json(); })
                             .then(function(data) {
-                                msg.style.display = 'block';
-                                msg.style.background = data.success ? '#1a7a3f' : '#8b1a1a';
-                                msg.style.color = '#fff';
+                                msg.hidden = false;
+                                msg.className = 'newsletter-msg ' + (data.success ? 'is-success' : 'is-error');
                                 msg.textContent = data.message;
                                 if (data.success) form.reset();
                                 btn.disabled = false;
                             })
                             .catch(function() {
-                                msg.style.display = 'block';
-                                msg.style.background = '#8b1a1a';
-                                msg.style.color = '#fff';
+                                msg.hidden = false;
+                                msg.className = 'newsletter-msg is-error';
                                 msg.textContent = 'Erreur réseau. Veuillez réessayer.';
                                 btn.disabled = false;
                             });
@@ -198,10 +196,10 @@
 
                     <div class="copyright-content">
 
-                        <p>© Copyright 2025 | Tous droits réservés <a href="<?= URL_CONTACT ?>" target="_blank" rel="noopener noreferrer">Secrétariat National Permanent 1325</a></p>
+                        <p>© <?= date('Y') ?> · Tous droits réservés · <a href="<?= URL_CONTACT ?>">Secrétariat National Permanent 1325</a></p>
 
-                        <div style="margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:4px;">
-                            <a href="https://www.akilig.com/" target="_blank" rel="noopener noreferrer" style="font-size:12px;color:rgba(255,255,255,0.7);text-decoration:none;">Développé par Akili Groupe</a>
+                        <div class="footer-credits">
+                            <a href="https://www.akilig.com/" target="_blank" rel="noopener noreferrer">Développé par Akili Groupe</a>
                         </div>
 
                     </div>

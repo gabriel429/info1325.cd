@@ -38,8 +38,6 @@
 }
 
 .overview-label,
-.section-kicker,
-.aside-label,
 .feature-meta {
   display: inline-flex;
   align-items: center;
@@ -75,7 +73,7 @@
 .documentation-grid.section {
   background:
     radial-gradient(circle at top left, rgba(15, 99, 173, 0.08), transparent 32%),
-    linear-gradient(180deg, #f4f8fc 0%, #f9f4ec 100%);
+    linear-gradient(180deg, #f4f8fc 0%, var(--color-surface-alt) 100%);
 }
 
 .documentation-intro.section {
@@ -369,8 +367,6 @@
   }
 
   .overview-label,
-  .section-kicker,
-  .aside-label,
   .feature-meta {
     font-size: 11px;
     letter-spacing: 0.1em;

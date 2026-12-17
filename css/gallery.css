@@ -1,7 +1,7 @@
 body {
   background:
     radial-gradient(circle at top left, rgba(15, 99, 173, 0.06), transparent 28%),
-    linear-gradient(180deg, #f4f8fc 0%, #f9f4ec 100%);
+    linear-gradient(180deg, #f4f8fc 0%, var(--color-surface-alt) 100%);
 }
 
 .gallery-hero {
@@ -78,8 +78,7 @@ body {
   padding: 24px;
 }
 
-.overview-label,
-.section-kicker {
+.overview-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
