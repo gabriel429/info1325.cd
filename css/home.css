@@ -835,7 +835,7 @@ body {
 }
 
 .why-choose .choose-left h3 {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 14px;
@@ -995,7 +995,7 @@ body {
   }
 
   .why-choose .choose-left h3 {
-    font-size: 30px;
+    font-size: 24px;
   }
 
   .topbar,
@@ -1173,7 +1173,7 @@ body {
 
 @media (max-width: 575px) {
   .why-choose .choose-left h3 {
-    font-size: 27px;
+    font-size: 22px;
   }
 
   .fun-facts .single-fun .counter {
