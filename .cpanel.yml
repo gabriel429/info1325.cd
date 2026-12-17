@@ -2,16 +2,7 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/mwbi6090/info1325.cd
-    # Pas de nettoyage préalable : on copie PAR-DESSUS le site en place.
-    # Ainsi les fichiers absents du dépôt restent sur le serveur :
-    #   - config/secrets.php (identifiants)
-    #   - les envois de l'administration : img/actualites, img/galerie,
-    #     img/documentations, img/axes, img/partenaires, img/slider
-    # Contrepartie : un fichier supprimé du dépôt n'est pas supprimé du serveur
-    # (à effacer à la main dans le gestionnaire de fichiers si besoin).
     - /bin/cp -R * $DEPLOYPATH/
-    # Fichier caché utile au site (le dossier .git n'est jamais copié)
     - /bin/cp .htaccess $DEPLOYPATH/
-    # Permissions : dossiers 755, fichiers 644
     - /bin/find $DEPLOYPATH -type d -exec chmod 755 {} \;
     - /bin/find $DEPLOYPATH -type f -exec chmod 644 {} \;
