@@ -60,16 +60,16 @@ $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $facts = [];
 foreach ($rows as $r) $facts[(int)$r['position']] = $r;
 
-$pageTitle  = 'Gestion des Fun Facts';
-$breadcrumb = [['label' => 'Fun Facts']];
+$pageTitle  = 'Chiffres clés';
+$breadcrumb = [['label' => 'Chiffres clés']];
 $activePage = 'funfacts';
 require_once __DIR__ . '/admin_layout_top.php';
 ?>
 
 <div class="page-header">
     <div>
-        <h1><i class="bi bi-bar-chart-line me-2" style="color:var(--accent)"></i>Gestion des Fun Facts</h1>
-        <p>Modifier les statistiques affichées sur le site</p>
+        <h1><i class="bi bi-bar-chart-line me-2" style="color:var(--accent)"></i>Chiffres clés</h1>
+        <p>Les quatre chiffres affichés sur la page d’accueil du site.</p>
     </div>
 </div>
     <?= $message ?>

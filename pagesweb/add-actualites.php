@@ -371,7 +371,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 }
 .wysiwyg-editor:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(77, 168, 218, .15);
+    box-shadow: 0 0 0 3px rgba(22, 78, 135, .15);
 }
 .wysiwyg-editor h2,
 .wysiwyg-editor h3 {

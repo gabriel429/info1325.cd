@@ -32,6 +32,14 @@ try {
     )->fetchColumn();
 } catch (Exception $e) {}
 
+// Date du jour en français (date() renvoie les noms anglais)
+function admin_date_fr(): string
+{
+    $jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    $mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    return $jours[(int)date('w')] . ' ' . (int)date('j') . ' ' . $mois[(int)date('n') - 1] . ' ' . date('Y');
+}
+
 // ---- Layout variables ----
 $pageTitle  = 'Tableau de bord';
 $breadcrumb = [['label' => 'Vue d\'ensemble']];
@@ -45,7 +53,7 @@ require_once __DIR__ . '/admin_layout_top.php';
     <div>
         <h1><i class="bi bi-speedometer2 me-2" style="color:var(--accent)"></i>Tableau de bord</h1>
         <p>Bienvenue, <strong><?= htmlspecialchars($_SESSION['user']) ?></strong> &mdash;
-           <?= date('l d F Y') ?></p>
+           <?= htmlspecialchars(admin_date_fr()) ?></p>
     </div>
     <a href="<?= URL_ACCUEIL ?>" target="_blank" class="btn btn-admin-primary">
         <i class="bi bi-globe2 me-1"></i> Voir le site public
@@ -55,9 +63,9 @@ require_once __DIR__ . '/admin_layout_top.php';
 <!-- ---- Stat cards ---- -->
 <div class="row g-3 mb-4">
 
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="stat-card">
-            <div class="stat-card-icon blue"><i class="bi bi-newspaper"></i></div>
+            <div class="stat-card-icon"><i class="bi bi-newspaper"></i></div>
             <div class="stat-card-info">
                 <div class="stat-card-value"><?= $stats['articles'] ?></div>
                 <div class="stat-card-label">Actualités</div>
@@ -65,9 +73,9 @@ require_once __DIR__ . '/admin_layout_top.php';
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="stat-card">
-            <div class="stat-card-icon green"><i class="bi bi-file-earmark-text"></i></div>
+            <div class="stat-card-icon"><i class="bi bi-file-earmark-text"></i></div>
             <div class="stat-card-info">
                 <div class="stat-card-value"><?= $stats['docs'] ?></div>
                 <div class="stat-card-label">Documents</div>
@@ -75,9 +83,9 @@ require_once __DIR__ . '/admin_layout_top.php';
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="stat-card">
-            <div class="stat-card-icon orange"><i class="bi bi-handshake"></i></div>
+            <div class="stat-card-icon"><i class="bi bi-buildings"></i></div>
             <div class="stat-card-info">
                 <div class="stat-card-value"><?= $stats['partners'] ?></div>
                 <div class="stat-card-label">Partenaires</div>
@@ -85,9 +93,9 @@ require_once __DIR__ . '/admin_layout_top.php';
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="stat-card">
-            <div class="stat-card-icon purple"><i class="bi bi-person-check"></i></div>
+            <div class="stat-card-icon"><i class="bi bi-person-check"></i></div>
             <div class="stat-card-info">
                 <div class="stat-card-value"><?= $stats['visitors_today'] ?></div>
                 <div class="stat-card-label">Visiteurs aujourd'hui</div>
@@ -107,7 +115,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= URL_ADDACTUALITES ?>" class="quick-card">
-                    <div class="quick-card-icon" style="background:#e8f4fd;color:var(--accent)">
+                    <div class="quick-card-icon">
                         <i class="bi bi-newspaper"></i>
                     </div>
                     <div class="quick-card-label">Actualités</div>
@@ -116,7 +124,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= URL_ADDDOCUMENTATIONS ?>" class="quick-card">
-                    <div class="quick-card-icon" style="background:#e8f8ef;color:#28c76f">
+                    <div class="quick-card-icon">
                         <i class="bi bi-file-earmark-plus"></i>
                     </div>
                     <div class="quick-card-label">Documentation</div>
@@ -125,7 +133,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= URL_ALLDOCUMENTATIONS ?>" class="quick-card">
-                    <div class="quick-card-icon" style="background:#f0eefa;color:#9b59b6">
+                    <div class="quick-card-icon">
                         <i class="bi bi-collection"></i>
                     </div>
                     <div class="quick-card-label">Toutes les docs</div>
@@ -134,7 +142,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= URL_MANAGE_SLIDER ?>" class="quick-card">
-                    <div class="quick-card-icon" style="background:#fff5e6;color:#ff9f43">
+                    <div class="quick-card-icon">
                         <i class="bi bi-images"></i>
                     </div>
                     <div class="quick-card-label">Slider</div>
@@ -143,7 +151,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= URL_MANAGE_GALERIE ?>" class="quick-card">
-                    <div class="quick-card-icon" style="background:#fce8ef;color:#e84393">
+                    <div class="quick-card-icon">
                         <i class="bi bi-grid-3x3-gap"></i>
                     </div>
                     <div class="quick-card-label">Galerie</div>
@@ -152,8 +160,8 @@ require_once __DIR__ . '/admin_layout_top.php';
 
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= URL_MANAGE_PARTENAIRES ?>" class="quick-card">
-                    <div class="quick-card-icon" style="background:#e8f4fd;color:#3290c0">
-                        <i class="bi bi-handshake"></i>
+                    <div class="quick-card-icon">
+                        <i class="bi bi-buildings"></i>
                     </div>
                     <div class="quick-card-label">Partenaires</div>
                 </a>
@@ -161,7 +169,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= URL_MANAGE_AXES ?>" class="quick-card">
-                    <div class="quick-card-icon" style="background:#e6f9f5;color:#00b09b">
+                    <div class="quick-card-icon">
                         <i class="bi bi-diagram-3"></i>
                     </div>
                     <div class="quick-card-label">Axes</div>
@@ -170,17 +178,17 @@ require_once __DIR__ . '/admin_layout_top.php';
 
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= URL_MANAGE_FUNFACTS ?>" class="quick-card">
-                    <div class="quick-card-icon" style="background:#fff0f0;color:#e74c3c">
+                    <div class="quick-card-icon">
                         <i class="bi bi-bar-chart-line"></i>
                     </div>
-                    <div class="quick-card-label">Fun Facts</div>
+                    <div class="quick-card-label">Chiffres clés</div>
                 </a>
             </div>
 
             <?php if ($role === 'admin'): ?>
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= URL_MANAGE_USERS ?>" class="quick-card">
-                    <div class="quick-card-icon" style="background:#f0f9f0;color:#28c76f">
+                    <div class="quick-card-icon">
                         <i class="bi bi-people"></i>
                     </div>
                     <div class="quick-card-label">Utilisateurs</div>
@@ -189,7 +197,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= URL_MANAGE_SETTINGS ?>" class="quick-card">
-                    <div class="quick-card-icon" style="background:#f5f5f5;color:#6c757d">
+                    <div class="quick-card-icon">
                         <i class="bi bi-gear"></i>
                     </div>
                     <div class="quick-card-label">Paramètres</div>
@@ -199,7 +207,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 
             <div class="col-6 col-md-3 col-xl-2">
                 <a href="<?= BASE_URL ?>pagesweb/change_password.php" class="quick-card">
-                    <div class="quick-card-icon" style="background:#fdf8e1;color:#f0c05a">
+                    <div class="quick-card-icon">
                         <i class="bi bi-key"></i>
                     </div>
                     <div class="quick-card-label">Mot de passe</div>

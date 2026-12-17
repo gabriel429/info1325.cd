@@ -168,7 +168,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 
 <div class="page-header">
     <div>
-        <h1><i class="bi bi-handshake me-2" style="color:var(--accent)"></i>Gestion des partenaires</h1>
+        <h1><i class="bi bi-buildings me-2" style="color:var(--accent)"></i>Gestion des partenaires</h1>
         <p>Gérer les logos et liens des partenaires</p>
     </div>
 </div>

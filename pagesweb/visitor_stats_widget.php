@@ -78,61 +78,61 @@ function format_country_label($countryCode) {
     </div>
 
     <!-- Stats Cards -->
-    <div class="col-md-3 col-sm-6 mb-3">
-        <div class="card text-white bg-primary shadow-sm">
+    <div class="col-6 col-md-3 mb-3">
+        <div class="card visit-tile">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h6 class="card-title text-uppercase mb-1">Aujourd'hui</h6>
-                        <h2 class="mb-0"><?= number_format($visitor_stats['today']) ?></h2>
+                        <h2 class="mb-0"><?= number_format($visitor_stats['today'], 0, ',', ' ') ?></h2>
                         <small>dont <?= $visitor_stats['today_unique'] ?> uniques</small>
                     </div>
-                    <div class="fs-1"><i class="bi bi-calendar-day"></i></div>
+                    <div class="visit-tile-icon"><i class="bi bi-calendar-day"></i></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-md-3 col-sm-6 mb-3">
-        <div class="card text-white bg-info shadow-sm">
+    <div class="col-6 col-md-3 mb-3">
+        <div class="card visit-tile">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <h6 class="card-title text-uppercase mb-1">Cette Semaine</h6>
-                        <h2 class="mb-0"><?= number_format($visitor_stats['this_week']) ?></h2>
+                        <h6 class="card-title text-uppercase mb-1">Cette semaine</h6>
+                        <h2 class="mb-0"><?= number_format($visitor_stats['this_week'], 0, ',', ' ') ?></h2>
                         <small>visites</small>
                     </div>
-                    <div class="fs-1"><i class="bi bi-calendar-week"></i></div>
+                    <div class="visit-tile-icon"><i class="bi bi-calendar-week"></i></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-md-3 col-sm-6 mb-3">
-        <div class="card text-white bg-success shadow-sm">
+    <div class="col-6 col-md-3 mb-3">
+        <div class="card visit-tile">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <h6 class="card-title text-uppercase mb-1">Ce Mois</h6>
-                        <h2 class="mb-0"><?= number_format($visitor_stats['this_month']) ?></h2>
+                        <h6 class="card-title text-uppercase mb-1">Ce mois</h6>
+                        <h2 class="mb-0"><?= number_format($visitor_stats['this_month'], 0, ',', ' ') ?></h2>
                         <small>visites</small>
                     </div>
-                    <div class="fs-1"><i class="bi bi-calendar-month"></i></div>
+                    <div class="visit-tile-icon"><i class="bi bi-calendar-month"></i></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-md-3 col-sm-6 mb-3">
-        <div class="card text-white bg-dark shadow-sm">
+    <div class="col-6 col-md-3 mb-3">
+        <div class="card visit-tile is-dark">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h6 class="card-title text-uppercase mb-1">Total</h6>
-                        <h2 class="mb-0"><?= number_format($visitor_stats['total_visits']) ?></h2>
-                        <small><?= number_format($visitor_stats['unique_visitors']) ?> visiteurs uniques</small>
+                        <h2 class="mb-0"><?= number_format($visitor_stats['total_visits'], 0, ',', ' ') ?></h2>
+                        <small><?= number_format($visitor_stats['unique_visitors'], 0, ',', ' ') ?> visiteurs uniques</small>
                     </div>
-                    <div class="fs-1"><i class="bi bi-people-fill"></i></div>
+                    <div class="visit-tile-icon"><i class="bi bi-people-fill"></i></div>
                 </div>
             </div>
         </div>
@@ -173,7 +173,7 @@ function format_country_label($countryCode) {
                 <div class="mb-3">
                     <div class="d-flex justify-content-between mb-1">
                         <span>Visiteurs uniques</span>
-                        <strong><?= number_format($visitor_stats['unique_visitors']) ?></strong>
+                        <strong><?= number_format($visitor_stats['unique_visitors'], 0, ',', ' ') ?></strong>
                     </div>
                     <div class="progress">
                         <div class="progress-bar bg-success" role="progressbar"
@@ -227,8 +227,8 @@ function format_country_label($countryCode) {
                                 <?php foreach ($country_stats as $row): ?>
                                     <tr>
                                         <td><?= htmlspecialchars(format_country_label($row['country'])) ?></td>
-                                        <td class="text-end"><?= number_format((int)$row['visits']) ?></td>
-                                        <td class="text-end"><?= number_format((int)$row['unique_visits']) ?></td>
+                                        <td class="text-end"><?= number_format((int)$row['visits'], 0, ',', ' ') ?></td>
+                                        <td class="text-end"><?= number_format((int)$row['unique_visits'], 0, ',', ' ') ?></td>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>
@@ -248,11 +248,11 @@ function format_country_label($countryCode) {
                 <div class="row text-center mb-3">
                     <div class="col-6 border-end">
                         <div class="text-muted small">Lectures (Voir)</div>
-                        <div class="h4 mb-0"><?= number_format((int)$documentation_stats['total_views']) ?></div>
+                        <div class="h4 mb-0"><?= number_format((int)$documentation_stats['total_views'], 0, ',', ' ') ?></div>
                     </div>
                     <div class="col-6">
                         <div class="text-muted small">Téléchargements</div>
-                        <div class="h4 mb-0"><?= number_format((int)$documentation_stats['total_downloads']) ?></div>
+                        <div class="h4 mb-0"><?= number_format((int)$documentation_stats['total_downloads'], 0, ',', ' ') ?></div>
                     </div>
                 </div>
 
@@ -271,8 +271,8 @@ function format_country_label($countryCode) {
                                 <?php foreach ($documentation_stats['top_documents'] as $docRow): ?>
                                     <tr>
                                         <td><?= htmlspecialchars($docRow['titreDoc']) ?></td>
-                                        <td class="text-end"><?= number_format((int)$docRow['views']) ?></td>
-                                        <td class="text-end"><?= number_format((int)$docRow['downloads']) ?></td>
+                                        <td class="text-end"><?= number_format((int)$docRow['views'], 0, ',', ' ') ?></td>
+                                        <td class="text-end"><?= number_format((int)$docRow['downloads'], 0, ',', ' ') ?></td>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>
@@ -345,15 +345,15 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 label: 'Visites totales',
                 data: visits,
-                borderColor: 'rgb(54, 162, 235)',
-                backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                borderColor: 'rgb(22, 78, 135)',
+                backgroundColor: 'rgba(22, 78, 135, 0.08)',
                 tension: 0.3,
                 fill: true
             }, {
                 label: 'Visiteurs uniques',
                 data: uniqueVisits,
-                borderColor: 'rgb(75, 192, 192)',
-                backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                borderColor: 'rgb(217, 154, 30)',
+                backgroundColor: 'rgba(242, 184, 75, 0.12)',
                 tension: 0.3,
                 fill: true
             }]

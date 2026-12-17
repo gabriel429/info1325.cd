@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Redirect admins directly to the admin dashboard
             if (isset($user['role']) && $user['role'] === 'admin') {
-              header('Location: ' . URL_ADMINISTRATEUR);
+              header('Location: ' . URL_ADMIN_DASHBOARD);
             } else {
               header('Location: ' . URL_ADDSPACEADMIN);
             }

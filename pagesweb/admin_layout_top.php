@@ -34,6 +34,11 @@ function sidebarActive(string $page, string $current): string {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Poppins pour les titres, comme sur le site public -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="<?= IMG_DIR ?>favicon.png">
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -42,32 +47,86 @@ function sidebarActive(string $page, string $current): string {
            VARIABLES & RESET
         ============================================= */
         :root {
+            /* Palette du site public (css/theme.css) */
+            --navy:              #0f2742;
+            --navy-deep:         #0a1c31;
+            --primary:           #164e87;
+            --primary-hover:     #0f3a66;
+            --primary-soft:      #e7eef7;
+            --gold:              #f2b84b;
+            --ink:               #1d2430;
+            --muted:             #5a6575;
+            --border:            #e3e8ef;
+            --font-heading:      'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
             --sidebar-width:     260px;
-            --sidebar-bg:        #1e2a3a;
-            --sidebar-text:      #a8b9ca;
-            --sidebar-hover-bg:  rgba(77,168,218,.12);
-            --sidebar-active-bg: rgba(77,168,218,.18);
-            --sidebar-active-cl: #4da8da;
-            --sidebar-brand-bg:  #16202e;
-            --topbar-height:     60px;
+            --sidebar-bg:        var(--navy);
+            --sidebar-text:      #c3cfdc;
+            --sidebar-hover-bg:  rgba(255,255,255,.06);
+            --sidebar-active-bg: rgba(242,184,75,.12);
+            --sidebar-active-cl: #ffffff;
+            --sidebar-brand-bg:  var(--navy-deep);
+            --topbar-height:     64px;
             --topbar-bg:         #ffffff;
-            --topbar-border:     #e9ecef;
-            --content-bg:        #f4f6f9;
-            --accent:            #4da8da;
-            --accent-dark:       #3290c0;
-            --card-shadow:       0 2px 12px rgba(0,0,0,.07);
+            --topbar-border:     var(--border);
+            --content-bg:        #f5f7fb;
+            /* --accent reste le nom utilisé par les pages : il vaut désormais le bleu du site */
+            --accent:            var(--primary);
+            --accent-dark:       var(--primary-hover);
+            --card-shadow:       0 1px 2px rgba(15,39,66,.06), 0 4px 14px rgba(15,39,66,.05);
             --transition:        all .25s ease;
+
+            /* Bootstrap 5 : couleur primaire du site */
+            --bs-primary:        #164e87;
+            --bs-primary-rgb:    22, 78, 135;
+            --bs-link-color:     #164e87;
+            --bs-link-color-rgb: 22, 78, 135;
+            --bs-link-hover-color: #0f3a66;
+            --bs-link-hover-color-rgb: 15, 58, 102;
         }
+
+        .btn-primary {
+            --bs-btn-bg: var(--primary);
+            --bs-btn-border-color: var(--primary);
+            --bs-btn-hover-bg: var(--primary-hover);
+            --bs-btn-hover-border-color: var(--primary-hover);
+            --bs-btn-active-bg: var(--primary-hover);
+            --bs-btn-active-border-color: var(--primary-hover);
+            --bs-btn-disabled-bg: var(--primary);
+            --bs-btn-disabled-border-color: var(--primary);
+            --bs-btn-focus-shadow-rgb: 22, 78, 135;
+        }
+        .btn-outline-primary {
+            --bs-btn-color: var(--primary);
+            --bs-btn-border-color: var(--primary);
+            --bs-btn-hover-bg: var(--primary);
+            --bs-btn-hover-border-color: var(--primary);
+            --bs-btn-active-bg: var(--primary-hover);
+            --bs-btn-active-border-color: var(--primary-hover);
+            --bs-btn-focus-shadow-rgb: 22, 78, 135;
+        }
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        .page-link { color: var(--primary); }
+        .active > .page-link, .page-link.active { background-color: var(--primary); border-color: var(--primary); }
 
         *, *::before, *::after { box-sizing: border-box; }
 
         body.admin-body {
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background: var(--content-bg);
-            color: #3d4d5e;
+            color: var(--ink);
             overflow-x: hidden;
+        }
+
+        .admin-body h1, .admin-body h2, .admin-body h3,
+        .admin-body h4, .admin-body h5, .admin-body h6 {
+            font-family: var(--font-heading);
+            color: var(--navy);
         }
 
         /* =============================================
@@ -105,32 +164,28 @@ function sidebarActive(string $page, string $current): string {
             flex-shrink: 0;
             border-bottom: 1px solid rgba(255,255,255,.07);
         }
-        .sidebar-brand-icon {
-            width: 32px;
-            height: 32px;
-            background: var(--accent);
-            border-radius: 8px;
+        .sidebar-brand img {
+            display: block;
+            height: 44px;
+            width: auto;
+            max-width: 100%;
+        }
+        .sidebar-tag {
             display: flex;
             align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 16px;
-            flex-shrink: 0;
-        }
-        .sidebar-brand-text {
-            font-size: 15px;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: .3px;
-            line-height: 1.2;
-        }
-        .sidebar-brand-text span {
-            display: block;
-            font-size: 11px;
-            font-weight: 400;
-            color: var(--sidebar-text);
-            letter-spacing: .5px;
+            gap: 8px;
+            padding: 14px 20px 2px;
+            font: 600 11px/1.2 var(--font-heading);
+            letter-spacing: .12em;
             text-transform: uppercase;
+            color: var(--gold);
+        }
+        .sidebar-tag::before {
+            content: '';
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--gold);
         }
 
         /* Navigation */
@@ -148,7 +203,7 @@ function sidebarActive(string $page, string $current): string {
             font-weight: 700;
             letter-spacing: 1px;
             text-transform: uppercase;
-            color: rgba(168,185,202,.5);
+            color: #8fa3b8;
             padding: 16px 20px 6px;
         }
         .sidebar-nav a {
@@ -170,6 +225,13 @@ function sidebarActive(string $page, string $current): string {
         .sidebar-nav a.active {
             background: var(--sidebar-active-bg);
             color: var(--sidebar-active-cl);
+            font-weight: 600;
+        }
+        .sidebar-nav a.active i { color: var(--gold); }
+        .sidebar-nav a:focus-visible,
+        .sidebar-footer a:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: -2px;
         }
         .sidebar-nav a.active::before {
             content: '';
@@ -178,7 +240,7 @@ function sidebarActive(string $page, string $current): string {
             top: 0;
             height: 100%;
             width: 3px;
-            background: var(--accent);
+            background: var(--gold);
             border-radius: 0 2px 2px 0;
         }
         .sidebar-nav a i {
@@ -205,8 +267,8 @@ function sidebarActive(string $page, string $current): string {
             transition: var(--transition);
         }
         .sidebar-footer a:hover { color: #fff; background: var(--sidebar-hover-bg); }
-        .sidebar-footer a.logout-btn { color: #e87878; }
-        .sidebar-footer a.logout-btn:hover { background: rgba(232,120,120,.12); color: #ff6b6b; }
+        .sidebar-footer a.logout-btn { color: #f4a3a3; }
+        .sidebar-footer a.logout-btn:hover { background: rgba(244,163,163,.12); color: #ffc2c2; }
         .sidebar-footer a i { font-size: 16px; width: 20px; text-align: center; }
 
         /* =============================================
@@ -245,7 +307,7 @@ function sidebarActive(string $page, string $current): string {
             transition: var(--transition);
             line-height: 1;
         }
-        #sidebarToggle:hover { background: #f0f0f0; color: #343a40; }
+        #sidebarToggle:hover { background: var(--primary-soft); color: var(--primary); }
 
         .topbar-breadcrumb {
             flex: 1;
@@ -258,7 +320,7 @@ function sidebarActive(string $page, string $current): string {
             color: var(--accent);
             text-decoration: none;
         }
-        .topbar-breadcrumb .breadcrumb-item.active { color: #6c757d; }
+        .topbar-breadcrumb .breadcrumb-item.active { color: var(--muted); }
 
         .topbar-user {
             display: flex;
@@ -270,7 +332,7 @@ function sidebarActive(string $page, string $current): string {
         .topbar-user .user-avatar {
             width: 34px;
             height: 34px;
-            background: var(--accent);
+            background: var(--navy);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -282,7 +344,7 @@ function sidebarActive(string $page, string $current): string {
         .topbar-user .user-name { font-weight: 500; }
         .topbar-user .user-role {
             font-size: 11px;
-            color: #adb5bd;
+            color: var(--muted);
             text-transform: uppercase;
             letter-spacing: .5px;
         }
@@ -342,15 +404,15 @@ function sidebarActive(string $page, string $current): string {
             gap: 12px;
         }
         .page-header h1 {
-            font-size: 20px;
+            font-size: 22px;
             font-weight: 700;
-            color: #1e2a3a;
+            color: var(--navy);
             margin: 0;
         }
         .page-header p {
             margin: 2px 0 0;
-            font-size: 13px;
-            color: #6c757d;
+            font-size: 13.5px;
+            color: var(--muted);
         }
 
         /* =============================================
@@ -358,90 +420,126 @@ function sidebarActive(string $page, string $current): string {
         ============================================= */
         .admin-card {
             background: #fff;
-            border-radius: 10px;
+            border-radius: 12px;
             box-shadow: var(--card-shadow);
-            border: none;
+            border: 1px solid var(--border);
         }
         .admin-card .card-header {
             background: transparent;
-            border-bottom: 1px solid #f0f2f5;
+            border-bottom: 1px solid var(--border);
             padding: 16px 20px;
+            font-family: var(--font-heading);
             font-weight: 600;
-            font-size: 14px;
-            color: #1e2a3a;
+            font-size: 15px;
+            color: var(--navy);
         }
         .admin-card .card-body { padding: 20px; }
 
         /* Stat cards */
         .stat-card {
             background: #fff;
-            border-radius: 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
             box-shadow: var(--card-shadow);
-            padding: 20px;
+            padding: 18px 20px;
             display: flex;
             align-items: center;
             gap: 16px;
-            transition: var(--transition);
+            height: 100%;
         }
-        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
         .stat-card-icon {
-            width: 54px;
-            height: 54px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            color: #fff;
-            flex-shrink: 0;
-        }
-        .stat-card-icon.blue  { background: linear-gradient(135deg,#4da8da,#3290c0); }
-        .stat-card-icon.green { background: linear-gradient(135deg,#28c76f,#20a557); }
-        .stat-card-icon.orange{ background: linear-gradient(135deg,#ff9f43,#e8822e); }
-        .stat-card-icon.purple{ background: linear-gradient(135deg,#9b59b6,#7d3c98); }
-        .stat-card-info { flex: 1; min-width: 0; }
-        .stat-card-value {
-            font-size: 26px;
-            font-weight: 800;
-            color: #1e2a3a;
-            line-height: 1;
-        }
-        .stat-card-label {
-            font-size: 12px;
-            color: #adb5bd;
-            text-transform: uppercase;
-            letter-spacing: .5px;
-            margin-top: 3px;
-        }
-
-        /* Quick-link cards */
-        .quick-card {
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: var(--card-shadow);
-            padding: 20px 16px;
-            text-align: center;
-            text-decoration: none;
-            color: #3d4d5e;
-            display: block;
-            transition: var(--transition);
-        }
-        .quick-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0,0,0,.12);
-            color: var(--accent);
-        }
-        .quick-card-icon {
-            width: 52px;
-            height: 52px;
+            width: 50px;
+            height: 50px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 22px;
-            margin: 0 auto 12px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            flex-shrink: 0;
         }
-        .quick-card-label { font-size: 13px; font-weight: 600; }
+        .stat-card-info { flex: 1; min-width: 0; }
+        .stat-card-value {
+            font-family: var(--font-heading);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1;
+        }
+        .stat-card-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-top: 6px;
+        }
+
+        /* Quick-link cards */
+        .quick-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 12px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--ink);
+            display: block;
+            height: 100%;
+            transition: var(--transition);
+        }
+        .quick-card:hover,
+        .quick-card:focus-visible {
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(15,39,66,.08);
+            color: var(--primary);
+        }
+        .quick-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .quick-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin: 0 auto 10px;
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+        .quick-card:hover .quick-card-icon { background: var(--primary); color: #fff; }
+        .quick-card-label { font-size: 13.5px; font-weight: 600; }
+
+        /* Tuiles de visites (visitor_stats_widget.php) */
+        .visit-tile { border: 1px solid var(--border); border-radius: 12px; height: 100%; }
+        .visit-tile h6 { color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+        .visit-tile h2 { font-weight: 700; }
+        .visit-tile small { color: var(--muted); }
+        .visit-tile .visit-tile-icon {
+            display: flex; align-items: center; justify-content: center;
+            width: 46px; height: 46px; border-radius: 12px;
+            background: var(--primary-soft); color: var(--primary); font-size: 21px;
+        }
+        .visit-tile.is-dark { background: var(--navy); border-color: var(--navy); }
+        .visit-tile.is-dark h6, .visit-tile.is-dark small { color: #c3cfdc; }
+        .visit-tile.is-dark h2 { color: #fff; }
+        .visit-tile.is-dark .visit-tile-icon { background: rgba(242,184,75,.16); color: var(--gold); }
+
+        @media (max-width: 575px) {
+            .admin-content { padding: 16px; }
+            .stat-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+            .stat-card-icon { width: 38px; height: 38px; font-size: 17px; border-radius: 10px; }
+            .stat-card-value { font-size: 22px; }
+            .stat-card-label { font-size: 11px; }
+            .visit-tile .card-body { padding: 14px; }
+            .visit-tile h2 { font-size: 22px; }
+            .visit-tile .visit-tile-icon { display: none; }
+            .admin-card .card-body { padding: 14px; }
+            .quick-card { padding: 12px 8px; }
+            .quick-card-icon { width: 40px; height: 40px; font-size: 18px; margin-bottom: 8px; }
+            .quick-card-label { font-size: 12.5px; }
+        }
 
         /* =============================================
            BUTTONS
@@ -450,13 +548,15 @@ function sidebarActive(string $page, string $current): string {
             background: var(--accent);
             color: #fff;
             border: none;
-            border-radius: 7px;
+            border-radius: 8px;
             padding: 8px 18px;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
             transition: var(--transition);
         }
-        .btn-admin-primary:hover { background: var(--accent-dark); color: #fff; }
+        .btn-admin-primary:hover,
+        .btn-admin-primary:focus-visible { background: var(--accent-dark); color: #fff; }
+        .btn-admin-primary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
         /* =============================================
            TABLES
@@ -465,12 +565,12 @@ function sidebarActive(string $page, string $current): string {
             font-size: 13.5px;
         }
         .admin-table thead th {
-            background: #f8f9fa;
-            color: #6c757d;
+            background: #f5f7fb;
+            color: var(--muted);
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: .5px;
-            border-bottom: 2px solid #e9ecef;
+            border-bottom: 1px solid var(--border);
             font-weight: 600;
             padding: 10px 14px;
         }
@@ -479,12 +579,12 @@ function sidebarActive(string $page, string $current): string {
             vertical-align: middle;
             border-color: #f0f2f5;
         }
-        .admin-table tbody tr:hover { background: #fafbfc; }
+        .admin-table tbody tr:hover { background: #f8fafd; }
 
         /* =============================================
            FORM ELEMENTS
         ============================================= */
-        .form-label { font-size: 13px; font-weight: 500; color: #495057; margin-bottom: 5px; }
+        .form-label { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
         .form-control, .form-select {
             font-size: 13.5px;
             border-radius: 7px;
@@ -493,7 +593,7 @@ function sidebarActive(string $page, string $current): string {
         }
         .form-control:focus, .form-select:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(77,168,218,.15);
+            box-shadow: 0 0 0 3px rgba(22,78,135,.15);
         }
 
         /* =============================================
@@ -504,18 +604,18 @@ function sidebarActive(string $page, string $current): string {
         /* =============================================
            UTILITY
         ============================================= */
-        .badge-role-admin  { background: #e8f4fd; color: var(--accent); font-size: 11px; padding: 3px 8px; border-radius: 4px; }
-        .badge-role-user   { background: #f0f9f0; color: #28c76f; font-size: 11px; padding: 3px 8px; border-radius: 4px; }
-        .badge-role-slider { background: #fff8f0; color: #ff9f43; font-size: 11px; padding: 3px 8px; border-radius: 4px; }
+        .badge-role-admin  { background: var(--primary-soft); color: var(--primary); font-size: 11px; padding: 3px 8px; border-radius: 4px; }
+        .badge-role-user   { background: #e6f4ec; color: #1e7a4c; font-size: 11px; padding: 3px 8px; border-radius: 4px; }
+        .badge-role-slider { background: #fdf1da; color: #8a5a00; font-size: 11px; padding: 3px 8px; border-radius: 4px; }
 
         .section-divider {
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: #adb5bd;
+            color: var(--muted);
             padding-bottom: 8px;
-            border-bottom: 1px solid #e9ecef;
+            border-bottom: 1px solid var(--border);
             margin: 24px 0 16px;
         }
     </style>
@@ -531,13 +631,10 @@ function sidebarActive(string $page, string $current): string {
 <aside class="admin-sidebar" id="adminSidebar">
 
     <!-- Brand -->
-    <a href="<?= URL_ADMIN_DASHBOARD ?>" class="sidebar-brand">
-        <div class="sidebar-brand-icon"><i class="bi bi-shield-check"></i></div>
-        <div class="sidebar-brand-text">
-            SN1325
-            <span>Administration</span>
-        </div>
+    <a href="<?= URL_ADMIN_DASHBOARD ?>" class="sidebar-brand" aria-label="Tableau de bord de l'administration">
+        <img src="<?= IMG_DIR ?>logoMingenre03.png" alt="Ministère du Genre, Famille et Enfant – Secrétariat National Permanent 1325">
     </a>
+    <div class="sidebar-tag">Administration</div>
 
     <!-- Navigation -->
     <nav class="sidebar-nav">
@@ -582,7 +679,7 @@ function sidebarActive(string $page, string $current): string {
             </li>
             <li>
                 <a href="<?= URL_MANAGE_PARTENAIRES ?>" class="<?= sidebarActive('partenaires', $activePage) ?>">
-                    <i class="bi bi-handshake"></i> Partenaires
+                    <i class="bi bi-buildings"></i> Partenaires
                 </a>
             </li>
 
@@ -595,7 +692,7 @@ function sidebarActive(string $page, string $current): string {
             </li>
             <li>
                 <a href="<?= URL_MANAGE_FUNFACTS ?>" class="<?= sidebarActive('funfacts', $activePage) ?>">
-                    <i class="bi bi-bar-chart-line"></i> Fun Facts
+                    <i class="bi bi-bar-chart-line"></i> Chiffres clés
                 </a>
             </li>
             <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
@@ -640,7 +737,7 @@ function sidebarActive(string $page, string $current): string {
 
     <!-- Topbar -->
     <header class="admin-topbar">
-        <button id="sidebarToggle" title="Menu">
+        <button type="button" id="sidebarToggle" title="Menu" aria-label="Afficher ou masquer le menu" aria-controls="adminSidebar">
             <i class="bi bi-list"></i>
         </button>
 
