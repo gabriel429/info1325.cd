@@ -300,7 +300,7 @@ $headerSocialLinks = [
 						// Le téléphone n'est affiché que s'il est réellement renseigné.
 						$topbarEmail = function_exists('get_contact_email') ? trim((string)get_contact_email()) : 'contact@sn1325.cd';
 						$topbarPhone = function_exists('get_setting') ? trim((string)get_setting('contact_phone', '')) : '';
-						if (strpos($topbarPhone, '*') !== false) {
+						if (preg_match('/[*xX]/', $topbarPhone) || strlen(preg_replace('/\D/', '', $topbarPhone)) < 8) {
 							$topbarPhone = '';
 						}
 						?>
