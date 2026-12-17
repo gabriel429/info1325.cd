@@ -381,11 +381,8 @@ footer.footer .copyright-content a {
 /* Pied de page : éléments sortis des styles en ligne */
 .footer .footer-logo {
   display: block;
-  max-width: 160px;
+  max-width: 180px;
   height: auto;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  background: #fff;
 }
 
 .footer .newsletter-msg {
