@@ -55,7 +55,8 @@ try {
     }
     
     // Validate filename to prevent path traversal
-    if (strpos($pdfFileName, '..') !== false || strpos($pdfFileName, '/') !== false || strpos($pdfFileName, '\\') !== false) {
+    if (strpos($pdfFileName, '..') !== false || strpos($pdfFileName, '/') !== false || strpos($pdfFileName, '\\') !== false
+        || strtolower(pathinfo($pdfFileName, PATHINFO_EXTENSION)) !== 'pdf') {
         error_log('documentation_event.php: Invalid filename detected: ' . $pdfFileName);
         http_response_code(400);
         exit('Nom de fichier invalide.');

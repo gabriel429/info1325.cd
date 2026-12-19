@@ -44,10 +44,12 @@ Options -Indexes
     RewriteEngine On
     RewriteRule ^config/ - [F,L]
     RewriteRule ^(scripts|data|vendor|lib|mwbi6090|didier_lapiard|mail/logs)/ - [F,L]
+    # Anciens scripts de développement (retirés du dépôt mais encore présents sur le serveur)
+    RewriteRule ^pagesweb/(bakc/|(simulate_axes_upload|scanAndInsertDocs|fix_assets)(\.php|/)?$) - [F,L]
 </IfModule>
 
 # Interdire l'accès aux fichiers PHP helpers/internes non destinés au public
-<FilesMatch "^(csrf_helper|upload_helper|rate_limiter|track_visitor|connectDb|actualites_helper)\.php$">
+<FilesMatch "^(csrf_helper|upload_helper|rate_limiter|track_visitor|connectDb|actualites_helper|webp_helper|mailer|documentation_files_helper|session_bootstrap|settings_helper|slider_helper)\.php$">
     Require all denied
 </FilesMatch>
 
