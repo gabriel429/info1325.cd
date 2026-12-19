@@ -134,7 +134,7 @@ require_once __DIR__ . '/admin_layout_top.php';
                 <td><?= h($act) ?></td>
                 <td><?= $up?date('Y-m-d H:i',$up):'' ?></td>
                 <td>
-                    <form method="post" style="display:inline" onsubmit="return confirm('Supprimer ?')">
+                    <form method="post" style="display:inline" data-confirm="Supprimer cette photo ?" data-confirm-text="Elle sera retirée de la galerie. Cette action est irréversible.">
                         <?= csrf_field() ?>
                         <input type="hidden" name="action" value="delete">
                         <input type="hidden" name="file" value="<?= h($file) ?>">

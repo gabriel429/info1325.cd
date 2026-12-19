@@ -456,23 +456,15 @@ require_once __DIR__ . '/admin_layout_top.php';
 function confirmDelete(id) {
 
     Swal.fire({
-
-        title: "Êtes-vous sûr ?",
-
-        text: "⚠️ Cette action est irréversible !",
-
+        title: "Supprimer cette documentation ?",
+        text: "La documentation sera retirée du site. Cette action est irréversible.",
         icon: "warning",
-
         showCancelButton: true,
-
-        confirmButtonColor: "#d33",
-
-        cancelButtonColor: "#3085d6",
-
+        focusCancel: true,
+        confirmButtonColor: "#c82333",
+        cancelButtonColor: "#6c757d",
         confirmButtonText: "Oui, supprimer",
-
-        cancelButtonText: "Non, annuler"
-
+        cancelButtonText: "Annuler"
     }).then((result) => {
 
         if (result.isConfirmed) {

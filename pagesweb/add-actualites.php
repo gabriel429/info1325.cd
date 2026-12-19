@@ -266,6 +266,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 ?>
 
 <style>
+.form-switch .form-check-label { font-size: 14px; font-weight: 600; color: var(--ink); }
 .editor-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;

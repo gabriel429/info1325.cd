@@ -291,7 +291,10 @@ require_once __DIR__ . '/admin_layout_top.php';
 
                         <!-- Toggle Active Button -->
                         <form method="post" class="d-inline"
-                              onsubmit="return confirm('<?= $u['active'] ? 'Désactiver' : 'Activer' ?> cet utilisateur ?');">
+                              data-confirm="<?= $u['active'] ? 'Désactiver' : 'Activer' ?> cet utilisateur ?"
+                              data-confirm-text="<?= $u['active'] ? 'Il ne pourra plus se connecter à l\'administration.' : 'Il pourra de nouveau se connecter à l\'administration.' ?>"
+                              data-confirm-button="<?= $u['active'] ? 'Oui, désactiver' : 'Oui, activer' ?>"
+                              data-confirm-variant="<?= $u['active'] ? 'danger' : 'primary' ?>">
                           <?php csrf_field(); ?>
                           <input type="hidden" name="action" value="toggle_active">
                           <input type="hidden" name="user_id" value="<?= $u['id'] ?>">
@@ -304,7 +307,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 
                         <!-- Delete Button -->
                         <form method="post" class="d-inline"
-                              onsubmit="return confirm('⚠️ Supprimer définitivement cet utilisateur ?\nCette action est irréversible.');">
+                              data-confirm="Supprimer définitivement cet utilisateur ?" data-confirm-text="Son compte sera effacé. Cette action est irréversible.">
                           <?php csrf_field(); ?>
                           <input type="hidden" name="action" value="delete_user">
                           <input type="hidden" name="user_id" value="<?= $u['id'] ?>">

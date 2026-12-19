@@ -106,8 +106,26 @@ require_once __DIR__ . '/admin_layout_top.php';
 .remove-preview { position: absolute; top: 5px; right: 5px; background: rgba(220,53,69,.9); color: #fff; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; }
 .remove-preview:hover { background: #dc3545; }
 .file-info { font-size: .85rem; color: #6c757d; margin-top: 5px; }
-.doc-card { transition: transform .2s; }
-.doc-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,.1) !important; }
+.section-header { margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #e3e8ef; }
+.section-header h5 { font-size: 14px; font-weight: 700; color: var(--navy, #0f2742); text-transform: uppercase; letter-spacing: .04em; }
+.section-header h5 i { color: var(--accent); margin-right: 4px; }
+.doc-card { border: 1px solid #e3e8ef; border-radius: 12px; overflow: hidden; box-shadow: none; transition: transform .2s, box-shadow .2s; }
+.doc-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,39,66,.08); }
+.doc-card .card-img-top { height: 180px; object-fit: cover; object-position: top; border-bottom: 1px solid #e3e8ef; }
+.doc-card .card-title { font-size: 15px; font-weight: 600; line-height: 1.35; color: #0f2742; }
+.doc-card .badge-pan { background: #fdf1d8; color: #8a5a00; font-weight: 600; }
+.doc-card .card-footer { border-top: 1px solid #e3e8ef; }
+.doc-card .doc-actions { display: flex; gap: 6px; }
+.doc-card .doc-actions > * { flex: 1 1 0; }
+.doc-card .doc-actions form { display: flex; }
+.doc-card .doc-actions .btn { width: 100%; white-space: nowrap; }
+.doc-form-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.doc-form-actions .btn { font-size: 14px; padding: 8px 18px; border-radius: 8px; }
+@media (max-width: 575.98px) {
+    .doc-form-actions { flex-direction: column-reverse; align-items: stretch; }
+}
+#editDocModal .modal-header { background: var(--primary-soft, #e7eef7); }
+#editDocModal .modal-title { color: #0f2742; font-weight: 700; font-size: 16px; }
 </style>
 
 <div class="page-header">
@@ -228,11 +246,11 @@ require_once __DIR__ . '/admin_layout_top.php';
 
                 <!-- Boutons d'action -->
                 <hr class="mt-4 mb-4">
-                <div class="d-flex justify-content-between align-items-center">
-                    <button type="reset" class="btn btn-outline-secondary" onclick="return confirm('Êtes-vous sûr de vouloir réinitialiser le formulaire ?')">
+                <div class="doc-form-actions">
+                    <button type="reset" class="btn btn-outline-secondary" data-confirm="Réinitialiser le formulaire ?" data-confirm-text="Les informations saisies seront effacées." data-confirm-button="Oui, réinitialiser">
                         <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
                     </button>
-                    <button type="submit" class="btn btn-success btn-lg px-5">
+                    <button type="submit" class="btn btn-admin-primary px-4">
                         <i class="bi bi-check-circle"></i> Enregistrer la documentation
                     </button>
                 </div>
@@ -241,9 +259,9 @@ require_once __DIR__ . '/admin_layout_top.php';
     </div>
 
     <!-- 📋 Liste des documentations existantes -->
-    <div class="card shadow-lg mt-5 border-0">
-        <div class="card-header bg-success text-white">
-            <h4 class="mb-0"><i class="bi bi-files"></i> Documentations publiées</h4>
+    <div class="admin-card">
+        <div class="card-header">
+            <i class="bi bi-files me-2" style="color:var(--accent)"></i>Documentations publiées
         </div>
         <div class="card-body p-4">
             <?php
@@ -256,22 +274,22 @@ require_once __DIR__ . '/admin_layout_top.php';
                     <div class="row">
                         <?php foreach ($docs as $doc): ?>
                             <div class="col-md-6 col-lg-4 mb-4">
-                                <div class="card doc-card shadow-sm h-100">
+                                <div class="card doc-card h-100">
                                     <?php if (!empty($doc['img'])): ?>
                                         <img src="<?= IMG_DIR ?>documentations/<?= htmlspecialchars($doc['img']) ?>"
                                              class="card-img-top"
-                                             style="height: 200px; object-fit: cover;"
+                                             loading="lazy"
                                              alt="<?= htmlspecialchars($doc['titreDoc']) ?>">
                                     <?php else: ?>
-                                        <div class="card-img-top bg-gradient d-flex align-items-center justify-content-center"
-                                             style="height: 200px; background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);">
-                                            <i class="bi bi-file-earmark-text text-white" style="font-size: 80px;"></i>
+                                        <div class="card-img-top d-flex align-items-center justify-content-center"
+                                             style="background: #e7eef7;">
+                                            <i class="bi bi-file-earmark-text" style="font-size: 64px; color: #164e87;"></i>
                                         </div>
                                     <?php endif; ?>
 
                                     <div class="card-body">
                                         <?php if ($doc['pan'] == 1): ?>
-                                            <span class="badge bg-warning text-dark mb-2">
+                                            <span class="badge badge-pan mb-2">
                                                 <i class="bi bi-star-fill"></i> PAN
                                             </span>
                                         <?php endif; ?>
@@ -292,7 +310,7 @@ require_once __DIR__ . '/admin_layout_top.php';
                                     </div>
 
                                     <div class="card-footer bg-transparent">
-                                        <div class="btn-group w-100" role="group">
+                                        <div class="doc-actions">
                                             <?php if (!empty($doc['fichier_pdf'])): ?>
                                                 <a href="<?= IMG_DIR ?>documentations/<?= htmlspecialchars($doc['fichier_pdf']) ?>"
                                                    class="btn btn-sm btn-outline-primary"
@@ -301,13 +319,13 @@ require_once __DIR__ . '/admin_layout_top.php';
                                                     <i class="bi bi-file-pdf"></i> PDF
                                                 </a>
                                             <?php endif; ?>
-                                            <button class="btn btn-sm btn-outline-warning editDocBtn"
+                                            <button class="btn btn-sm btn-outline-secondary editDocBtn"
                                                     title="Modifier"
                                                     data-doc='<?= htmlspecialchars(json_encode($doc), ENT_QUOTES, 'UTF-8') ?>'>
                                                 <i class="bi bi-pencil"></i> Modifier
                                             </button>
                                             <form method="POST" class="d-inline"
-                                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette documentation ?')">
+                                                  data-confirm="Supprimer cette documentation ?" data-confirm-text="La documentation sera retirée du site. Cette action est irréversible.">
                                                 <?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="delete">
                                                 <input type="hidden" name="doc_id" value="<?= htmlspecialchars($doc['id']) ?>">
@@ -344,7 +362,7 @@ require_once __DIR__ . '/admin_layout_top.php';
 <div class="modal fade" id="editDocModal" tabindex="-1" aria-labelledby="editDocModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
-            <div class="modal-header bg-warning text-dark">
+            <div class="modal-header">
                 <h5 class="modal-title" id="editDocModalLabel">
                     <i class="bi bi-pencil-square"></i> Modifier la documentation
                 </h5>
@@ -420,10 +438,10 @@ require_once __DIR__ . '/admin_layout_top.php';
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
                             <i class="bi bi-x-circle"></i> Annuler
                         </button>
-                        <button type="submit" class="btn btn-warning">
+                        <button type="submit" class="btn btn-admin-primary">
                             <i class="bi bi-check-circle"></i> Enregistrer
                         </button>
                     </div>
@@ -507,11 +525,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // Indicateur de chargement
     const forms = document.querySelectorAll('form');
     forms.forEach(form => {
-        form.addEventListener('submit', function() {
+        form.addEventListener('submit', function(e) {
+            if (e.defaultPrevented) return; // envoi suspendu (confirmation en attente ou annulée)
             const submitBtn = form.querySelector('button[type="submit"]');
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enregistrement...';
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Traitement…';
             }
         });
     });

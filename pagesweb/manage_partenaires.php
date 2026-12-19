@@ -244,7 +244,7 @@ require_once __DIR__ . '/admin_layout_top.php';
                         <td><?php if ($p['image'] && file_exists($targetDir . $p['image'])): ?><img src="<?= IMG_DIR . 'partenaires/' . rawurlencode($p['image']) ?>" style="height:40px"><?php else: ?>—<?php endif; ?></td>
                         <td><?= htmlspecialchars($p['url']) ?></td>
                         <td>
-                            <form method="post" class="d-inline" onsubmit="return confirm('Supprimer ?')">
+                            <form method="post" class="d-inline" data-confirm="Supprimer ce partenaire ?" data-confirm-text="Son logo ne s'affichera plus sur le site. Cette action est irréversible.">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="partner_id" value="<?= htmlspecialchars($p['id']) ?>">
