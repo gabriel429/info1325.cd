@@ -30,12 +30,12 @@ try {
         ['site_name', 'SN1325', 'general', 'Nom du site web'],
         ['site_tagline', 'Plateforme Nationale 1325', 'general', 'Slogan du site'],
         ['site_description', 'Plateforme Nationale de Mise en Œuvre de la Résolution 1325', 'general', 'Description du site'],
-        ['site_keywords', 'résolution 1325, femmes, paix, sécurité, Sénégal', 'general', 'Mots-clés SEO'],
+        ['site_keywords', 'résolution 1325, femmes, paix, sécurité, RDC', 'general', 'Mots-clés SEO'],
 
         // Contact
         ['contact_email', 'contact@sn1325.cd', 'contact', 'Email de contact principal'],
-        ['contact_phone', '+221 XX XXX XX XX', 'contact', 'Téléphone de contact'],
-        ['contact_address', 'Dakar, Sénégal', 'contact', 'Adresse postale'],
+        ['contact_phone', '+243 811 957 049', 'contact', 'Téléphone de contact'],
+        ['contact_address', 'Kinshasa-Gombe, République Démocratique du Congo', 'contact', 'Adresse postale'],
 
         // Social Media
         ['social_facebook', 'https://web.facebook.com/sn1325/', 'social', 'URL page Facebook'],
