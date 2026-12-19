@@ -7,6 +7,7 @@ require_once __DIR__ . '/../defConstLiens.php';
 require_once $dateDbConnect; // contient $pdo
 require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/upload_helper.php';
+require_once __DIR__ . '/documentation_files_helper.php';
 
 // 🔒 Protection d'accès
 if (!isset($_SESSION['user'])) {
@@ -24,8 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($action === 'delete') {
             $id = (int)($_POST['doc_id'] ?? 0);
-            $stmt = $pdo->prepare("DELETE FROM documentations WHERE id=:id");
-            $stmt->execute([':id' => $id]);
+            sn_delete_documentation($pdo, $id);
             $message = "<div class='alert alert-warning alert-dismissible fade show'><i class='bi bi-trash-fill me-2'></i>Documentation supprimée avec succès.<button type='button' class='btn-close' data-bs-dismiss='alert'></button></div>";
         } else {
             $titreDoc = trim($_POST['titreDoc']);
@@ -325,7 +325,7 @@ require_once __DIR__ . '/admin_layout_top.php';
                                                 <i class="bi bi-pencil"></i> Modifier
                                             </button>
                                             <form method="POST" class="d-inline"
-                                                  data-confirm="Supprimer cette documentation ?" data-confirm-text="La documentation sera retirée du site. Cette action est irréversible.">
+                                                  data-confirm="Supprimer cette documentation ?" data-confirm-text="La fiche, son image et son PDF seront supprimés. Cette action est irréversible.">
                                                 <?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="delete">
                                                 <input type="hidden" name="doc_id" value="<?= htmlspecialchars($doc['id']) ?>">

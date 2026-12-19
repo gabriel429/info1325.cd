@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/session_bootstrap.php';
 require_once __DIR__ . '/webp_helper.php';
+require_once __DIR__ . '/documentation_files_helper.php';
 
 
 
@@ -185,9 +186,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 
     $id = (int)($_POST['doc_id'] ?? 0);
 
-    $stmt = $pdo->prepare("DELETE FROM documentations WHERE id=:id");
-
-    $stmt->execute([':id' => $id]);
+    sn_delete_documentation($pdo, $id);
 
     $message = "<div class='alert alert-warning text-center'>🗑 Documentation supprimée avec succès.<br>🔄 Actualisation dans 3 secondes...</div>
 
@@ -457,7 +456,7 @@ function confirmDelete(id) {
 
     Swal.fire({
         title: "Supprimer cette documentation ?",
-        text: "La documentation sera retirée du site. Cette action est irréversible.",
+        text: "La fiche, son image et son PDF seront supprimés. Cette action est irréversible.",
         icon: "warning",
         showCancelButton: true,
         focusCancel: true,
