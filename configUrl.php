@@ -101,6 +101,7 @@ define('URL_MANAGE_PARTENAIRES', BASE_URL . 'pagesweb/manage_partenaires/');
 define('URL_MANAGE_USERS', BASE_URL . 'pagesweb/manage_users.php');
 define('URL_MANAGE_SETTINGS', BASE_URL . 'pagesweb/manage_settings.php');
 define('URL_ALLDOCUMENTATIONS', BASE_URL . 'pagesweb/all-documentations/');
+define('URL_MAINTENANCE_FICHIERS', BASE_URL . 'pagesweb/maintenance_fichiers/');
 define('URL_SUCCESSADDDOCUMENTATION', BASE_URL . 'pagesweb/success-add-documentation/');
 
 define('URL_LOGOUT', BASE_URL . 'pagesweb/logout.php');

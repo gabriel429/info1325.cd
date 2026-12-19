@@ -706,6 +706,11 @@ function sidebarActive(string $page, string $current): string {
                     <i class="bi bi-gear"></i> Paramètres
                 </a>
             </li>
+            <li>
+                <a href="<?= URL_MAINTENANCE_FICHIERS ?>" class="<?= sidebarActive('maintenance-fichiers', $activePage) ?>">
+                    <i class="bi bi-file-earmark-x"></i> Fichiers inutilisés
+                </a>
+            </li>
             <?php endif; ?>
 
             <!-- SITE PUBLIC -->
