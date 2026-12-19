@@ -502,7 +502,10 @@ require_once __DIR__ . '/admin_layout_top.php';
         <h1><i class="bi bi-newspaper me-2" style="color:var(--accent)"></i>Rédaction des actualités</h1>
         <p>Créer, enrichir et publier les articles du site.</p>
     </div>
-    <a href="<?= URL_ADDACTUALITES ?>" class="btn btn-admin-primary"><i class="bi bi-plus-circle me-1"></i>Nouvel article</a>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="<?= URL_ACTUALITES_AUTEURS ?>" class="btn btn-outline-secondary" style="border-radius:8px;font-size:14px"><i class="bi bi-person-lines-fill me-1"></i>Auteurs</a>
+        <a href="<?= URL_ADDACTUALITES ?>" class="btn btn-admin-primary"><i class="bi bi-plus-circle me-1"></i>Nouvel article</a>
+    </div>
 </div>
 
 <?= $message ?>
