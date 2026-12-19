@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/session_bootstrap.php';
+require_once __DIR__ . '/webp_helper.php';
 require_once __DIR__ . '/../configUrl.php';
 require_once __DIR__ . '/../defConstLiens.php';
 require_once $dateDbConnect; // provides $pdo
@@ -64,6 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
                         $fileName = time() . '_' . $i . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $orig);
                         $dest = $targetDir . $fileName;
                         if (move_uploaded_file($tmp, $dest)) {
+                            sn_make_webp_copy($dest);
                             $uploadedImage = $fileName;
                         } else {
                             $uploadErrors[] = "Impossible de déplacer le fichier pour l'axe #$i";

@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/session_bootstrap.php';
+require_once __DIR__ . '/webp_helper.php';
 
 
 
@@ -80,6 +81,7 @@ function uploadFile($fileKey, $targetDir, $allowedTypes)
 
 
     if (move_uploaded_file($file['tmp_name'], $targetFile)) {
+        sn_make_webp_copy($targetFile);
 
         return $fileName;
 

@@ -3,6 +3,7 @@ require_once __DIR__ . '/../configUrl.php';
 require_once __DIR__ . '/../defConstLiens.php';
 require_once __DIR__ . '/csrf_helper.php';
 require_once __DIR__ . '/session_bootstrap.php';
+require_once __DIR__ . '/webp_helper.php';
 // Simple protection: require logged user for admin gallery management
 if (!isset($_SESSION['user'])){
     header('Location:' . URL_AUTHENTIFICATION);
@@ -54,6 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
                 $name = time() . '_' . $i . '_' . preg_replace('/[^a-z0-9\-_.]/i','',basename($origName));
                 $target = $imgDir . $name;
                 if (move_uploaded_file($fArr['tmp_name'][$i], $target)){
+                    sn_make_webp_copy($target);
                     $entries[] = ['file'=>$name,'activity'=>$act,'uploaded'=>time()];
                     $uploaded[] = $name;
                 } else {
@@ -75,6 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
                     $name = time() . '_' . preg_replace('/[^a-z0-9\-_.]/i','',basename($f['name']));
                     $target = $imgDir . $name;
                     if (move_uploaded_file($f['tmp_name'], $target)){
+                        sn_make_webp_copy($target);
                         $entries[] = ['file'=>$name,'activity'=>$act,'uploaded'=>time()];
                         file_put_contents($dataFile, json_encode($entries, JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE));
                         $success = 'Image ajoutée.';

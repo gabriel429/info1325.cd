@@ -4,6 +4,8 @@
  * Utilise finfo pour valider le type MIME réel (magic bytes).
  */
 
+require_once __DIR__ . '/webp_helper.php';
+
 /**
  * Upload un fichier validé vers le dossier cible.
  *
@@ -53,6 +55,8 @@ function uploadFile(string $fileKey, string $targetDir, array $allowedMimes): ?s
     if (!move_uploaded_file($file['tmp_name'], $targetFile)) {
         throw new Exception("Impossible de déplacer le fichier '$fileKey'.");
     }
+
+    sn_make_webp_copy($targetFile);
 
     return $fileName;
 }

@@ -85,6 +85,15 @@ Options -Indexes
     RewriteCond %{HTTP_HOST} ^www\.info1325\.cd$ [NC]
     RewriteRule ^ https://info1325.cd%{REQUEST_URI} [R=301,L]
 
+    # --- Images WebP ---
+    # Si le navigateur accepte le WebP et qu'une version « image.jpg.webp » existe
+    # à côté de l'original, on la sert à sa place (même adresse, fichier plus léger).
+    # L'original reste servi aux autres navigateurs et n'est jamais modifié.
+    RewriteCond %{HTTP_ACCEPT} image/webp
+    RewriteCond %{REQUEST_FILENAME} \.(jpe?g|png)$ [NC]
+    RewriteCond %{REQUEST_FILENAME}.webp -f
+    RewriteRule ^(.+)$ $1.webp [T=image/webp,E=WEBP_SERVED:1,L]
+
     # URLs publiques propres pour les actualites
     RewriteRule ^actualites/?$ pagesweb/actualites.php [L,QSA]
     RewriteRule ^actualites/([^/]+)/?$ pagesweb/actualites.php?slug=$1 [L,QSA]
@@ -115,3 +124,37 @@ Options -Indexes
 # 5. Page 404 personnalisée
 # ============================================================
 ErrorDocument 404 /pagesweb/404.php
+
+# ============================================================
+# 6. Cache navigateur des fichiers statiques
+# ============================================================
+# Les pages PHP gardent leur propre en-tête (no-store) : seuls les fichiers
+# ci-dessous sont concernés.
+<IfModule mod_headers.c>
+    # CSS et JS : appelés avec ?v=<date de modification> (asset_url), l'adresse
+    # change à chaque mise à jour -> on peut les garder 1 an sans risque.
+    <FilesMatch "\.(css|js)$">
+        <If "%{QUERY_STRING} =~ /(^|&)v=/">
+            Header set Cache-Control "public, max-age=31536000, immutable"
+        </If>
+        <Else>
+            Header set Cache-Control "public, max-age=86400"
+        </Else>
+    </FilesMatch>
+
+    # Images, polices, icônes : 30 jours (un fichier remplacé sous le même nom
+    # sera vu au plus tard 30 jours après).
+    <FilesMatch "\.(jpe?g|png|gif|webp|svg|ico|woff2?|ttf|eot|otf)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+
+    # La même adresse d'image peut renvoyer JPEG/PNG ou WebP selon le navigateur.
+    <FilesMatch "\.(jpe?g|png|webp)$">
+        Header append Vary Accept
+    </FilesMatch>
+
+    # PDF des documents : 7 jours
+    <FilesMatch "\.pdf$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>
