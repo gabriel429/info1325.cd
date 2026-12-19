@@ -42,7 +42,7 @@ function upload_actualite_json(int $status, array $payload): void
 
 try {
     if (session_status() === PHP_SESSION_NONE) {
-        session_start();
+        require_once __DIR__ . '/session_bootstrap.php';
     }
 
     require_once __DIR__ . '/../configUrl.php';

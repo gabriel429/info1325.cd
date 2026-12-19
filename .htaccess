@@ -23,6 +23,11 @@ Options -Indexes
     # Content Security Policy — autorise YouTube, Google Maps et les CDN utilisés
     Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' cdn.jsdelivr.net cdnjs.cloudflare.com fonts.googleapis.com maps.googleapis.com www.googletagmanager.com www.googleadservices.com www.google.com googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' cdn.jsdelivr.net fonts.googleapis.com fonts.gstatic.com; font-src 'self' cdn.jsdelivr.net fonts.googleapis.com fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https: blob:; connect-src 'self' cdn.jsdelivr.net cdnjs.cloudflare.com maps.googleapis.com www.google-analytics.com analytics.google.com stats.g.doubleclick.net www.google.com googleads.g.doubleclick.net; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com; object-src 'none';"
 
+    # Impose HTTPS au navigateur pendant 1 an après une première visite (HSTS).
+    # Sans includeSubDomains : mail.info1325.cd et les autres sous-domaines ne sont pas concernés.
+    # Les navigateurs ignorent cet en-tête quand il arrive en http (donc sans effet en local).
+    Header always set Strict-Transport-Security "max-age=31536000"
+
     # Empêche l'envoi du header Server avec la version du serveur web
     Header unset Server
     Header always unset X-Powered-By
@@ -32,10 +37,13 @@ Options -Indexes
 # 3. Bloquer l'accès aux fichiers et dossiers sensibles
 # ============================================================
 
-# Interdire l'accès direct au dossier config/ (credentials)
+# Interdire l'accès direct au dossier config/ (credentials) et aux dossiers
+# internes : scripts de maintenance, données lues par PHP, bibliothèques,
+# dossiers de comptes FTP.
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^config/ - [F,L]
+    RewriteRule ^(scripts|data|vendor|mwbi6090|didier_lapiard)/ - [F,L]
 </IfModule>
 
 # Interdire l'accès aux fichiers PHP helpers/internes non destinés au public
@@ -48,12 +56,34 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
+# Documentation interne, outils Composer, page de test, configuration SMTP
+# (ces fichiers restent utilisables par PHP côté serveur)
+<FilesMatch "(\.(md|phar|lock|example)$|^composer\.json$|^page\.html$|^smtp_config\.php$)">
+    Require all denied
+</FilesMatch>
+
 # ============================================================
 # 4. Réécriture d'URLs (mod_rewrite)
 # ============================================================
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
+
+    # --- HTTPS et domaine unique (production uniquement, localhost non concerné) ---
+    # o2switch passe par un relais qui indique le protocole d'origine dans
+    # X-Forwarded-Proto : on s'appuie dessus pour éviter toute boucle de redirection.
+    # a) Relais présent, visiteur arrivé en http -> https
+    RewriteCond %{HTTP_HOST} ^(www\.)?info1325\.cd$ [NC]
+    RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]
+    RewriteRule ^ https://info1325.cd%{REQUEST_URI} [R=301,L]
+    # b) Pas de relais, connexion directe en http -> https
+    RewriteCond %{HTTP_HOST} ^(www\.)?info1325\.cd$ [NC]
+    RewriteCond %{HTTP:X-Forwarded-Proto} ^$
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://info1325.cd%{REQUEST_URI} [R=301,L]
+    # c) www.info1325.cd -> info1325.cd
+    RewriteCond %{HTTP_HOST} ^www\.info1325\.cd$ [NC]
+    RewriteRule ^ https://info1325.cd%{REQUEST_URI} [R=301,L]
 
     # URLs publiques propres pour les actualites
     RewriteRule ^actualites/?$ pagesweb/actualites.php [L,QSA]

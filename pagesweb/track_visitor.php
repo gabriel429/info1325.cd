@@ -6,7 +6,7 @@
 
 // Start session if not started
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+    require_once __DIR__ . '/session_bootstrap.php';
 }
 
 require_once __DIR__ . '/../configUrl.php';
@@ -120,7 +120,15 @@ function get_visitor_id() {
     $visitor_id = bin2hex(random_bytes(16));
 
     // Set cookie
-    setcookie($cookie_name, $visitor_id, time() + $cookie_lifetime, '/', '', false, true);
+    $isHttps = (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+        || strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+    setcookie($cookie_name, $visitor_id, [
+        'expires' => time() + $cookie_lifetime,
+        'path' => '/',
+        'secure' => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
 
     return $visitor_id;
 }

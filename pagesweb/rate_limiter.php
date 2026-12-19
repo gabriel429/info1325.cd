@@ -130,7 +130,7 @@ function rate_limit_reset(string $action, string $identifier): void {
 // ---- Fallback session (si BDD non disponible) ----
 
 function _rl_session_check(string $action, string $identifier, int $max, int $window): array {
-    if (session_status() === PHP_SESSION_NONE) session_start();
+    require_once __DIR__ . '/session_bootstrap.php';
     $key  = 'rate_limit_' . $action . '_' . md5($identifier);
     $now  = time();
     $data = $_SESSION[$key] ?? ['attempts' => [], 'blocked_until' => 0];
@@ -145,7 +145,7 @@ function _rl_session_check(string $action, string $identifier, int $max, int $wi
 }
 
 function _rl_session_record(string $action, string $identifier): void {
-    if (session_status() === PHP_SESSION_NONE) session_start();
+    require_once __DIR__ . '/session_bootstrap.php';
     $key = 'rate_limit_' . $action . '_' . md5($identifier);
     $data = $_SESSION[$key] ?? ['attempts' => [], 'blocked_until' => 0];
     $data['attempts'][] = time();
@@ -153,7 +153,7 @@ function _rl_session_record(string $action, string $identifier): void {
 }
 
 function _rl_session_reset(string $action, string $identifier): void {
-    if (session_status() === PHP_SESSION_NONE) session_start();
+    require_once __DIR__ . '/session_bootstrap.php';
     unset($_SESSION['rate_limit_' . $action . '_' . md5($identifier)]);
 }
 

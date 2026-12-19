@@ -1,6 +1,6 @@
 <?php
 // Start session and output buffering to avoid "headers already sent" issues
-session_start();
+require_once __DIR__ . '/session_bootstrap.php';
 ob_start();
 require_once __DIR__ . '/../configUrl.php';
 require_once __DIR__ . '/../defConstLiens.php';

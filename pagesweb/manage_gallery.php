@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../configUrl.php';
 require_once __DIR__ . '/../defConstLiens.php';
 require_once __DIR__ . '/csrf_helper.php';
-session_start();
+require_once __DIR__ . '/session_bootstrap.php';
 // Simple protection: require logged user for admin gallery management
 if (!isset($_SESSION['user'])){
     header('Location:' . URL_AUTHENTIFICATION);

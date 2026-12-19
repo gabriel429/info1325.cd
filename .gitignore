@@ -42,3 +42,10 @@ pagesweb/config.local.php
 
 # Fichier secrets (credentials — ne jamais versionner)
 config/secrets.php
+
+# Restes de comptes FTP / outils locaux (ne pas déployer)
+composer.phar
+page.html
+mwbi6090/
+didier_lapiard/
+.ftpquota

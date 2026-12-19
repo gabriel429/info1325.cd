@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/session_bootstrap.php';
 require_once __DIR__ . '/../configUrl.php';
 require_once __DIR__ . '/connectDb.php';
 require_once __DIR__ . '/csrf_helper.php';
