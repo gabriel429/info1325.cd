@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $message = "<div class='alert alert-warning alert-dismissible fade show'><i class='bi bi-trash-fill me-2'></i>Documentation supprimée avec succès.<button type='button' class='btn-close' data-bs-dismiss='alert'></button></div>";
         } else {
             $titreDoc = trim($_POST['titreDoc']);
-            $auteur = trim($_POST['auteur']);
+            $auteur = sn_documentation_author($_POST['auteur'] ?? '');
             $anneePub = $_POST['anneePub'] ?: null;
             $datePub = $_POST['datePub'];
             $pan = isset($_POST['pan']) ? (int)$_POST['pan'] : 0;
@@ -174,7 +174,7 @@ require_once __DIR__ . '/admin_layout_top.php';
                         <input type="text"
                                name="auteur"
                                class="form-control"
-                               value="<?= htmlspecialchars($_SESSION['user'] ?? '') ?>"
+                               value="Secrétariat National 1325"
                                placeholder="Nom de l'auteur">
                     </div>
                     <div class="col-md-3 mb-3">

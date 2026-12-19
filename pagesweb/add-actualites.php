@@ -83,8 +83,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $category = 'Actualité';
         }
 
-        if ($author === '') {
-            $author = (string)($_SESSION['user'] ?? 'Secrétariat National 1325');
+        if ($author === '' || strpos($author, '@') !== false) {
+            $author = actualite_clean_author($author);
         }
 
         if ($content === '' && $summary !== '') {
@@ -604,7 +604,7 @@ require_once __DIR__ . '/admin_layout_top.php';
             <div class="editor-panel-body">
                 <div class="mb-3">
                     <label class="form-label" for="auteurInput">Auteur / journaliste</label>
-                    <input type="text" name="auteur" id="auteurInput" class="form-control" value="<?= actualite_escape($editing['auteur'] ?? $_SESSION['user'] ?? '') ?>">
+                    <input type="text" name="auteur" id="auteurInput" class="form-control" value="<?= actualite_escape(actualite_clean_author($editing['auteur'] ?? '')) ?>">
                 </div>
 
                 <div class="mb-3">

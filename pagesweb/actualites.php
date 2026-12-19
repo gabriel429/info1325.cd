@@ -36,7 +36,7 @@ function actualite_find_public(PDO $pdo, string $slug, int $legacyId): ?array
 
 function actualite_author(array $actualite): string
 {
-    return trim((string)($actualite['auteur'] ?? '')) ?: 'Secrétariat National 1325';
+    return actualite_clean_author($actualite['auteur'] ?? '');
 }
 
 function actualite_share_absolute_url(string $url): string

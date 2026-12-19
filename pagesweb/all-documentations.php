@@ -108,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 
         $titreDoc = trim($_POST['titreDoc']);
 
-        $auteur = trim($_POST['auteur']);
+        $auteur = sn_documentation_author($_POST['auteur'] ?? '');
 
         $anneePub = $_POST['anneePub'] ?: null;
 

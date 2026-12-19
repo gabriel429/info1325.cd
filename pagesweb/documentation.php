@@ -77,7 +77,7 @@ require_once $headerPath;
                         <div class="featured-body">
                             <span class="feature-meta"><?= htmlspecialchars(date('d M Y', strtotime($doc['datePub'] ?? 'now'))) ?></span>
                             <h3><a href="<?= htmlspecialchars($viewUrl) ?>" target="_blank" rel="noopener"><?= htmlspecialchars($doc['titreDoc'] ?? 'Document') ?></a></h3>
-                            <p><?= htmlspecialchars($doc['auteur'] ?? 'Publication SN1325') ?><?php if (!empty($doc['anneePub'])): ?> · <?= htmlspecialchars($doc['anneePub']) ?><?php endif; ?></p>
+                            <p><?= htmlspecialchars(strpos((string)($doc['auteur'] ?? ''), '@') === false && trim((string)($doc['auteur'] ?? '')) !== '' ? $doc['auteur'] : 'Secrétariat National 1325') ?><?php if (!empty($doc['anneePub'])): ?> · <?= htmlspecialchars($doc['anneePub']) ?><?php endif; ?></p>
                             <div class="featured-actions">
                                 <a class="btn btn-outline-primary" href="<?= htmlspecialchars($viewUrl) ?>" target="_blank" rel="noopener">Voir</a>
                                 <a class="btn btn-primary" href="<?= htmlspecialchars($downloadUrl) ?>" rel="noopener">Télécharger</a>
@@ -118,7 +118,7 @@ require_once $headerPath;
                     <div class="doc-body">
                         <div class="doc-meta"><?= htmlspecialchars(date('d M, Y', strtotime($doc['datePub'] ?? 'now'))) ?></div>
                         <h4 class="doc-title"><a href="<?= htmlspecialchars($viewUrl) ?>" target="_blank" rel="noopener"><?= htmlspecialchars($doc['titreDoc'] ?? 'Document') ?></a></h4>
-                        <div class="doc-excerpt">Auteur: <?= htmlspecialchars($doc['auteur'] ?? 'Inconnu') ?><?php if (!empty($doc['anneePub'])): ?> · Année: <?= htmlspecialchars($doc['anneePub']) ?><?php endif; ?></div>
+                        <div class="doc-excerpt">Auteur: <?= htmlspecialchars(strpos((string)($doc['auteur'] ?? ''), '@') === false && trim((string)($doc['auteur'] ?? '')) !== '' ? $doc['auteur'] : 'Secrétariat National 1325') ?><?php if (!empty($doc['anneePub'])): ?> · Année: <?= htmlspecialchars($doc['anneePub']) ?><?php endif; ?></div>
                         <div class="doc-actions">
                             <a class="btn btn-outline-primary" href="<?= htmlspecialchars($viewUrl) ?>" target="_blank" rel="noopener">Voir</a>
                             <a class="btn btn-primary" href="<?= htmlspecialchars($downloadUrl) ?>" rel="noopener">Télécharger</a>

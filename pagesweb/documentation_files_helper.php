@@ -8,6 +8,13 @@
  * ou s'il est utilisé directement par une page du site (liste protégée ci-dessous).
  */
 
+/** Auteur affichable : jamais une adresse e-mail ni une valeur vide. */
+function sn_documentation_author(?string $author): string
+{
+    $author = trim((string)$author);
+    return ($author === '' || strpos($author, '@') !== false) ? 'Secrétariat National 1325' : $author;
+}
+
 function sn_documentation_protected_files(): array
 {
     return [

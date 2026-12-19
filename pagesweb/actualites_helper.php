@@ -214,6 +214,18 @@ function actualite_unique_slug(PDO $pdo, string $title, ?int $currentId = null, 
     }
 }
 
+/**
+ * Nom d'auteur affichable : jamais une adresse e-mail (ni vide).
+ */
+function actualite_clean_author(?string $author): string
+{
+    $author = trim((string)$author);
+    if ($author === '' || filter_var($author, FILTER_VALIDATE_EMAIL) || strpos($author, '@') !== false) {
+        return 'Secrétariat National 1325';
+    }
+    return $author;
+}
+
 function actualite_url(array $actualite): string
 {
     $slug = trim((string)($actualite['slug'] ?? ''));
