@@ -114,7 +114,7 @@ if (!function_exists('renderHeroTeasers')) {
                             <div class="col-lg-7">
                                 <div class="text hero-slide-copy">
                                     <span class="hero-slide-eyebrow">Actualité à la une</span>
-                                    <h1><?= htmlspecialchars($news['titre']) ?></h1>
+                                    <h2 class="slide-title"><?= htmlspecialchars($news['titre']) ?></h2>
                                     <div class="hero-slide-meta"><?= htmlspecialchars(actualite_published_label($news['date_pub'] ?? null)) ?></div>
                                     <p class="hero-slide-summary"><?= htmlspecialchars(actualite_summary($news, 170)) ?></p>
                                     <div class="button hero-slide-actions">
@@ -138,7 +138,7 @@ if (!function_exists('renderHeroTeasers')) {
                                 <div class="text hero-slide-copy">
                                     <?php if (!empty($slide['title'])): ?>
                                         <span class="hero-slide-eyebrow">SN1325</span>
-                                        <h1><?= htmlspecialchars($slide['title']) ?></h1>
+                                        <h2 class="slide-title"><?= htmlspecialchars($slide['title']) ?></h2>
                                     <?php endif; ?>
                                     <?php if (!empty($slide['subtitle'])): ?>
                                         <p class="hero-slide-summary"><?= nl2br(htmlspecialchars($slide['subtitle'])) ?></p>
@@ -168,16 +168,16 @@ if (!function_exists('renderHeroTeasers')) {
             <?php endforeach; ?>
         <?php else: ?>
             <div class="single-slider" style="background-image:url('<?= IMG_DIR ?>femme.jpg')">
-                <div class="container"><div class="row align-items-center"><div class="col-lg-7"><div class="text hero-slide-copy"><span class="hero-slide-eyebrow">SN1325</span><h1>La RDC, cas prioritaire pour l'application de la Résolution 1325</h1></div></div></div></div>
+                <div class="container"><div class="row align-items-center"><div class="col-lg-7"><div class="text hero-slide-copy"><span class="hero-slide-eyebrow">SN1325</span><h2 class="slide-title">La RDC, cas prioritaire pour l'application de la Résolution 1325</h2></div></div></div></div>
             </div>
             <div class="single-slider" style="background-image:url('<?= IMG_DIR ?>ministre.jpeg')">
-                <div class="container"><div class="row align-items-center"><div class="col-lg-7"><div class="text hero-slide-copy"><span class="hero-slide-eyebrow">SN1325</span><h1>République Démocratique du Congo</h1><p class="hero-slide-summary">Participation effective des femmes à la prévention et à la résolution des conflits en RDC.</p><div class="button hero-slide-actions"><a href="https://genre.gouv.cd/" class="btn">MINGENRE</a></div></div></div></div></div>
+                <div class="container"><div class="row align-items-center"><div class="col-lg-7"><div class="text hero-slide-copy"><span class="hero-slide-eyebrow">SN1325</span><h2 class="slide-title">République Démocratique du Congo</h2><p class="hero-slide-summary">Participation effective des femmes à la prévention et à la résolution des conflits en RDC.</p><div class="button hero-slide-actions"><a href="https://genre.gouv.cd/" class="btn">MINGENRE</a></div></div></div></div></div>
             </div>
             <div class="single-slider" style="background-image:url('<?= IMG_DIR ?>banner3.png')">
-                <div class="container"><div class="row align-items-center"><div class="col-lg-7"><div class="text hero-slide-copy"><span class="hero-slide-eyebrow">Résolution 1325</span><h1>Un cadre national pour l'agenda Femmes, Paix et Sécurité</h1><div class="button hero-slide-actions"><a href="<?= URL_CONTACT ?>" class="btn primary">Contacter le Secrétariat</a></div></div></div></div></div>
+                <div class="container"><div class="row align-items-center"><div class="col-lg-7"><div class="text hero-slide-copy"><span class="hero-slide-eyebrow">Résolution 1325</span><h2 class="slide-title">Un cadre national pour l'agenda Femmes, Paix et Sécurité</h2><div class="button hero-slide-actions"><a href="<?= URL_CONTACT ?>" class="btn primary">Contacter le Secrétariat</a></div></div></div></div></div>
             </div>
             <div class="single-slider" style="background-image:url('<?= IMG_DIR ?>PAN.png')">
-                <div class="container"><div class="row align-items-center"><div class="col-lg-7"><div class="text hero-slide-copy"><span class="hero-slide-eyebrow">Plan d'Action National</span><h1>Vulgarisation du PAN 1325 de troisième génération</h1><div class="button hero-slide-actions"><a href="pagesweb/Plan d'Action National 3eme génération_125445.pdf" class="btn primary">Consulter</a></div></div></div></div></div>
+                <div class="container"><div class="row align-items-center"><div class="col-lg-7"><div class="text hero-slide-copy"><span class="hero-slide-eyebrow">Plan d'Action National</span><h2 class="slide-title">Vulgarisation du PAN 1325 de troisième génération</h2><div class="button hero-slide-actions"><a href="pagesweb/Plan d'Action National 3eme génération_125445.pdf" class="btn primary">Consulter</a></div></div></div></div></div>
             </div>
         <?php endif; ?>
     </div>

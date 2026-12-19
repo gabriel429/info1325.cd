@@ -6,6 +6,9 @@ require_once __DIR__ . '/csrf_helper.php';
 
 // Page-specific CSS (headerPage.php lira cette variable si définie)
 $pageCss = CSS_DIR . 'resolution.css';
+$pageTitle = 'La Résolution 1325 du Conseil de sécurité | SN1325';
+$pageDescription = 'Comprendre la Résolution 1325 des Nations Unies sur les femmes, la paix et la sécurité, ses quatre piliers et sa mise en œuvre en République Démocratique du Congo.';
+$pageUrl = BASE_URL . 'pagesweb/resolution/';
 
 $resolutionPillars = [
   [

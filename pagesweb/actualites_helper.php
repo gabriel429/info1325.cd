@@ -355,6 +355,11 @@ function actualite_sanitize_html(string $html): string
                         || actualite_starts_with($value, 'data:image/');
                     if (!$isSafe || preg_match('/javascript:/i', $value)) {
                         $node->removeAttribute($attrName);
+                        continue;
+                    }
+                    // Liens absolus vers le site (http, www…) : chemin relatif, sans redirection
+                    if (preg_match('#^(?:https?:)?//(?:www\.)?info1325\.cd(/[^\s]*)?$#i', $value, $own)) {
+                        $node->setAttribute($attrName, ($own[1] ?? '') !== '' ? $own[1] : '/');
                     }
                 }
 

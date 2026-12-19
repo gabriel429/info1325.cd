@@ -5,6 +5,9 @@
 	// Page-specific CSS
 	$SKIP_PAGE_TITLE = true; // we'll render a hero on this page
 	$pageCss = CSS_DIR . 'contact.css';
+	$pageTitle = 'Contacter le Secrétariat | SN1325';
+	$pageDescription = 'Coordonnées du Secrétariat National Permanent 1325 à Kinshasa : adresse, téléphone, e-mail et formulaire de contact.';
+	$pageUrl = BASE_URL . 'pagesweb/contact/';
 	// keep compatibility with older inline handler checks
 	$simple_mail_sent = null;
 	require_once __DIR__ . '/track_visitor.php';

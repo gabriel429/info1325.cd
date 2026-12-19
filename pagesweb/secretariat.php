@@ -5,6 +5,9 @@
     // Page-specific CSS (chargé via headerPage.php)
         $SKIP_PAGE_TITLE = true; // this page renders its own hero
         $pageCss = CSS_DIR . 'secretariat.css';
+        $pageTitle = 'Le Secrétariat National Permanent 1325 | SN1325';
+        $pageDescription = 'Missions, organisation et équipe du Secrétariat National Permanent chargé de coordonner la mise en œuvre de la Résolution 1325 en République Démocratique du Congo.';
+        $pageUrl = BASE_URL . 'pagesweb/secretariat/';
 
         // Image basename used to avoid duplicating it in the page slider.
         $heroImgName = 'snational1325.png';
@@ -220,7 +223,7 @@
                                     <ul>
                                         <li><a href="https://web.facebook.com/sn1325/" target="_blank" rel="noopener noreferrer"><i class="fa fa-facebook-official" aria-hidden="true"></i></a></li>
                                         <li><a href="https://x.com/R1325RDC" target="_blank" rel="noopener noreferrer"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-                                        <li><a href="https://www.linkedin.com/company/R%C3%A9solution%201325%20RDC/" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+                                        <li><a href="https://www.linkedin.com/company/r1325rdc/" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
                                     </ul>
                                 </div>
                                             </section>

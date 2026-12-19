@@ -155,7 +155,7 @@ body {
   color: rgba(255, 255, 255, 0.9);
 }
 
-.slider .single-slider h1 {
+.slider .single-slider .slide-title {
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
@@ -909,7 +909,7 @@ body {
     padding-left: 28px !important;
   }
 
-  .slider .single-slider h1 {
+  .slider .single-slider .slide-title {
     font-size: clamp(26px, 3vw, 30px) !important;
   }
 
@@ -1044,7 +1044,7 @@ body {
     align-items: flex-end !important;
   }
 
-  .slider .single-slider h1 {
+  .slider .single-slider .slide-title {
     font-size: 24px !important;
     line-height: 1.12;
     -webkit-line-clamp: 4;
@@ -1180,7 +1180,7 @@ body {
     font-size: 34px;
   }
 
-  .slider .single-slider h1 {
+  .slider .single-slider .slide-title {
     font-size: 21px !important;
   }
 

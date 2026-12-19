@@ -7,6 +7,9 @@ require_once __DIR__ . '/track_visitor.php';
 require_once __DIR__ . '/csrf_helper.php';
 
 $pageCss = CSS_DIR . 'documentation.css';
+$pageTitle = 'Documentation : rapports et plans d\'action 1325 | SN1325';
+$pageDescription = 'Rapports, plans d\'action nationaux (PAN 1325) et documents de référence sur l\'agenda Femmes, Paix et Sécurité en République Démocratique du Congo, à consulter et télécharger.';
+$pageUrl = BASE_URL . 'pagesweb/documentation/';
 
 $resolveDocImage = static function (?string $imgName): string {
     $imgName = trim((string) $imgName);

@@ -59,7 +59,16 @@
 								}
 							}
 						?>
-						<?php $axeUrl = BASE_URL . 'pagesweb/axes.php?axe=' . rawurlencode(strtolower(str_replace(' ','',preg_replace('/[^A-Za-z0-9 ]/','',$a['title'])))); ?>
+						<?php
+							// Associe le titre de la carte à la fiche d'axe correspondante (sans accents)
+							$axeSlug = strtolower((string)(@iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', (string)$a['title']) ?: $a['title']));
+							$axeSlug = preg_replace('/[^a-z]/', '', $axeSlug);
+							$axeKey = '';
+							foreach (['participation', 'prevention', 'protection', 'relevement', 'gestion'] as $k) {
+								if (strpos($axeSlug, $k) !== false) { $axeKey = $k; break; }
+							}
+							$axeUrl = BASE_URL . 'pagesweb/axes/' . ($axeKey !== '' ? '?axe=' . $axeKey : '');
+						?>
 						<a href="<?= $axeUrl ?>" class="axe-card-link">
 						<div class="single-service" style="background-image:url('<?= $imgSrc ?>');">
 							<div class="ss-overlay" aria-hidden="true"></div>

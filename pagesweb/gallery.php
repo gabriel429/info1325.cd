@@ -6,6 +6,9 @@ require_once __DIR__ . '/track_visitor.php';
 require_once __DIR__ . '/csrf_helper.php';
 
 $pageCss = CSS_DIR . 'gallery.css';
+$pageTitle = 'Galerie photos des activités | SN1325';
+$pageDescription = 'Photos des ateliers, campagnes de vulgarisation et événements du Secrétariat National Permanent 1325 en République Démocratique du Congo.';
+$pageUrl = BASE_URL . 'pagesweb/gallery/';
 
 $dataFile = __DIR__ . '/../data/galerie.json';
 $galleryFsDir = __DIR__ . '/../img/galerie/';

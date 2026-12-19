@@ -1570,7 +1570,7 @@ body > section.slider {
 
 }
 
-.slider .single-slider h1 {
+.slider .single-slider .slide-title {
 
 	color: var(--color-navy);
 
@@ -1586,7 +1586,7 @@ body > section.slider {
 
 }
 
-.slider .single-slider h1 span{
+.slider .single-slider .slide-title span{
 
 	color:var(--color-primary);
 
@@ -1714,7 +1714,7 @@ body > section.slider {
 
 /* Slider Animation */
 
-.owl-item.active .single-slider h1{
+.owl-item.active .single-slider .slide-title{
 
     animation: fadeInUp 1s both 0.6s;
 

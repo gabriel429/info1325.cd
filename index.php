@@ -19,6 +19,7 @@ require_once __DIR__ . '/pagesweb/csrf_helper.php';
 
 <!-- Composant slider  page cn debut -->
 
+    <h1 class="sr-only">Secrétariat National Permanent de la Résolution 1325 en République Démocratique du Congo</h1>
     <?php require_once $composlidePath;  ?>
 
 <!-- Composant slider page cn fin  -->

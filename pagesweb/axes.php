@@ -89,7 +89,10 @@ $axes = [
 
 $aliases = [
     'relvement' => 'relevement',
-    'relevement' => 'relevement'
+    'relevement' => 'relevement',
+    // anciens liens générés à partir des titres de la page d'accueil
+    'gestiondesconflitsmergentsetlaidehumanitaire' => 'gestion',
+    'gestiondesconflitsemergentsetlaidehumanitaire' => 'gestion'
 ];
 
 $requestedAxe = strtolower(trim((string) ($_GET['axe'] ?? '')));
@@ -104,6 +107,16 @@ if ($requestedAxe !== '') {
 
 $selectedAxis = $selectedKey !== null ? $axes[$selectedKey] : null;
 $selectedObjectives = $selectedAxis['objectives'] ?? [];
+
+if ($selectedAxis !== null) {
+    $pageTitle = $selectedAxis['title'] . ' – PAN 1325 | SN1325';
+    $pageDescription = $selectedAxis['intro'];
+    $pageUrl = $axesBaseUrl . '?axe=' . rawurlencode($selectedKey);
+} else {
+    $pageTitle = 'Axes stratégiques du Plan d\'Action National 1325 | SN1325';
+    $pageDescription = 'Les cinq axes du Plan d\'Action National 1325 de troisième génération en RDC : participation, prévention, protection, relèvement, gestion des conflits émergents et aide humanitaire.';
+    $pageUrl = $axesBaseUrl;
+}
 
 $SKIP_PAGE_TITLE = true;
 require_once $headerPath;

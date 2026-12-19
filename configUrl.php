@@ -89,7 +89,7 @@ define('URL_MANAGE_GALERIE', BASE_URL . 'pagesweb/manage_gallery.php');
 define('URL_STATUT', BASE_URL . 'pagesweb/compoStatut/');
 define('URL_AUTHENTIFICATION', BASE_URL . 'pagesweb/authentification/');
 define('URL_ADDACTUALITES', BASE_URL . 'pagesweb/add-actualites/');
-define('URL_GALERIE', BASE_URL . 'pagesweb/gallery.php');
+define('URL_GALERIE', BASE_URL . 'pagesweb/gallery/');
 // Interface editoriale principale des actualites.
 define('URL_ADMINISTRATEUR', URL_ADDACTUALITES);
 define('URL_ADDDOCUMENTATIONS', BASE_URL . 'pagesweb/add-documentation/');

@@ -190,7 +190,7 @@ if ($isDetail) {
     $relatedStmt->execute([':id' => (int)$actu['id']]);
     $relatedNews = $relatedStmt->fetchAll(PDO::FETCH_ASSOC);
 
-    $pageTitle = $actu['titre'] . ' - Actualités 1325';
+    $pageTitle = $actu['titre'] . ' | Actualités SN1325';
     $pageDescription = actualite_summary($actu, 220);
     $pageUrl = actualite_url($actu);
     $pageImage = actualite_image_url($actu['imgMise'] ?? null);
@@ -284,7 +284,7 @@ $stmt = $pdo->query("
 ");
 $actualites = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$pageTitle = 'Actualités 1325';
+$pageTitle = 'Actualités | SN1325';
 $pageDescription = "Articles, activités, plaidoyers et annonces autour de l'agenda Femmes, Paix et Sécurité en RDC.";
 $pageUrl = URL_ACTUALITES;
 if ($featured && !empty($featured['imgMise'])) {
