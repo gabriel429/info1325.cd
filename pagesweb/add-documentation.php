@@ -46,8 +46,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $existing = $stmt->fetch(PDO::FETCH_ASSOC);
 
             // Upload nouveaux fichiers ou garder les anciens
-            $imgFile = uploadFile('img', $targetDir, ['image/jpeg', 'image/png', 'image/webp', 'image/jpg']) ?? $existing['img'];
-            $pdfFile = uploadFile('fichier_pdf', $targetDir, ['application/pdf']) ?? $existing['fichier_pdf'];
+            $newImg = uploadFile('img', $targetDir, ['image/jpeg', 'image/png', 'image/webp', 'image/jpg']);
+            $newPdf = uploadFile('fichier_pdf', $targetDir, ['application/pdf']);
+            $imgFile = $newImg ?? $existing['img'];
+            $pdfFile = $newPdf ?? $existing['fichier_pdf'];
 
             $stmt = $pdo->prepare("UPDATE documentations
                     SET titreDoc=:titreDoc, auteur=:auteur, anneePub=:anneePub,
@@ -64,6 +66,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':fichier_pdf' => $pdfFile,
                 ':id' => $id
             ]);
+
+            // Les anciens fichiers remplacés ne servent plus : on les efface
+            sn_cleanup_replaced_documentation_files($pdo, $existing ?: [], $newImg, $newPdf);
 
             $message = "<div class='alert alert-success alert-dismissible fade show'><i class='bi bi-check-circle-fill me-2'></i><strong>Succès!</strong> La documentation a été modifiée avec succès.<button type='button' class='btn-close' data-bs-dismiss='alert'></button></div>";
         } else {

@@ -120,6 +120,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 
         $targetDir = __DIR__ . '/../img/documentations/';
 
+        $oldStmt = $pdo->prepare('SELECT img, fichier_pdf FROM documentations WHERE id = :id');
+        $oldStmt->execute([':id' => $id]);
+        $existing = $oldStmt->fetch(PDO::FETCH_ASSOC) ?: [];
+
         $imgFile = uploadFile('img', $targetDir, ['image/jpeg', 'image/png', 'image/webp', 'image/jpg']);
 
         $pdfFile = uploadFile('fichier_pdf', $targetDir, ['application/pdf']);
@@ -163,6 +167,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 
 
         $stmt->execute($params);
+
+        // Les anciens fichiers remplacés ne servent plus : on les efface
+        sn_cleanup_replaced_documentation_files($pdo, $existing, $imgFile, $pdfFile);
 
         $message = "<div class='alert alert-success text-center'>✅ Documentation modifiée avec succès.<br>🔄 Actualisation dans 3 secondes...</div>
 

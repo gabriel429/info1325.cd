@@ -1,7 +1,8 @@
 <?php
 /**
- * Suppression d'une documentation : la fiche en base, puis son image de couverture
- * et son PDF dans img/documentations/ (ainsi que la copie .webp de l'image).
+ * Fichiers des documentations (img/documentations/) : effacement de l'image de
+ * couverture, de sa copie .webp et du PDF quand une fiche est supprimée ou quand
+ * l'un de ses fichiers est remplacé.
  *
  * Un fichier n'est jamais effacé s'il sert encore à une autre documentation
  * ou s'il est utilisé directement par une page du site (liste protégée ci-dessous).
@@ -38,36 +39,66 @@ function sn_delete_documentation(PDO $pdo, int $id): array
         return $result;
     }
 
-    $dir = realpath(__DIR__ . '/../img/documentations');
-    if ($dir === false) {
-        return $result;
-    }
-
-    $protected = sn_documentation_protected_files();
-    $stillUsed = $pdo->prepare('SELECT COUNT(*) FROM documentations WHERE img = :f1 OR fichier_pdf = :f2');
-
     foreach ([$row['img'] ?? '', $row['fichier_pdf'] ?? ''] as $file) {
-        $file = trim((string)$file);
-        if ($file === '' || basename($file) !== $file || in_array($file, $protected, true)) {
-            continue; // vide, chemin suspect ou fichier protégé
-        }
-        try {
-            $stillUsed->execute([':f1' => $file, ':f2' => $file]);
-            if ((int)$stillUsed->fetchColumn() > 0) {
-                continue; // partagé avec une autre documentation
-            }
-        } catch (Throwable $e) {
-            continue; // dans le doute, on garde le fichier
-        }
-
-        $path = $dir . DIRECTORY_SEPARATOR . $file;
-        if (is_file($path) && dirname(realpath($path)) === $dir && @unlink($path)) {
+        if (sn_remove_documentation_file($pdo, (string)$file)) {
             $result['files'][] = $file;
-        }
-        if (is_file($path . '.webp')) {
-            @unlink($path . '.webp');
         }
     }
 
     return $result;
+}
+
+/**
+ * Efface un fichier de img/documentations/ (et sa copie .webp) s'il n'est plus
+ * utilisé par aucune documentation et n'est pas protégé.
+ */
+function sn_remove_documentation_file(PDO $pdo, string $file): bool
+{
+    $file = trim($file);
+    if ($file === '' || basename($file) !== $file || in_array($file, sn_documentation_protected_files(), true)) {
+        return false; // vide, chemin suspect ou fichier protégé
+    }
+
+    try {
+        $stillUsed = $pdo->prepare('SELECT COUNT(*) FROM documentations WHERE img = :f1 OR fichier_pdf = :f2');
+        $stillUsed->execute([':f1' => $file, ':f2' => $file]);
+        if ((int)$stillUsed->fetchColumn() > 0) {
+            return false; // encore utilisé par une fiche
+        }
+    } catch (Throwable $e) {
+        return false; // dans le doute, on garde le fichier
+    }
+
+    $dir = realpath(__DIR__ . '/../img/documentations');
+    if ($dir === false) {
+        return false;
+    }
+    $path = $dir . DIRECTORY_SEPARATOR . $file;
+    $removed = false;
+    if (is_file($path) && dirname(realpath($path)) === $dir) {
+        $removed = @unlink($path);
+    }
+    if (is_file($path . '.webp')) {
+        @unlink($path . '.webp');
+    }
+    return $removed;
+}
+
+/**
+ * Après une modification : efface les anciens fichiers qui ont été remplacés.
+ *
+ * @param array       $old     ['img' => ..., 'fichier_pdf' => ...] avant la modification
+ * @param string|null $newImg  nouvelle image téléversée (null si inchangée)
+ * @param string|null $newPdf  nouveau PDF téléversé (null si inchangé)
+ */
+function sn_cleanup_replaced_documentation_files(PDO $pdo, array $old, ?string $newImg, ?string $newPdf): void
+{
+    $oldImg = (string)($old['img'] ?? '');
+    $oldPdf = (string)($old['fichier_pdf'] ?? '');
+    if ($newImg !== null && $newImg !== '' && $oldImg !== '' && $newImg !== $oldImg) {
+        sn_remove_documentation_file($pdo, $oldImg);
+    }
+    if ($newPdf !== null && $newPdf !== '' && $oldPdf !== '' && $newPdf !== $oldPdf) {
+        sn_remove_documentation_file($pdo, $oldPdf);
+    }
 }
