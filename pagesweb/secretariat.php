@@ -255,7 +255,8 @@
                                                 <h4>Secrétariat National 1325</h4>
                                                 <p>Le Secrétariat reçoit au siège de coordination à Kinshasa-Gombe, dans la concession du Secrétariat au Développement Rural, en diagonale du Premier Shopping Mall.</p>
                                                 <ul class="contact-points">
-                                                    <li><i class="fa fa-envelope" aria-hidden="true"></i><span>contact@sn1325.cd</span></li>
+                                                    <?php $secretariatEmail = function_exists('get_contact_email') ? get_contact_email() : 'contact@info1325.cd'; ?>
+                                                    <li><i class="fa fa-envelope" aria-hidden="true"></i><a href="mailto:<?= htmlspecialchars($secretariatEmail, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($secretariatEmail, ENT_QUOTES, 'UTF-8') ?></a></li>
                                                     <li><i class="fa fa-calendar" aria-hidden="true"></i><span>Lundi à vendredi, 8h00 à 16h00</span></li>
                                                 </ul>
                                                 <a class="sidebar-cta" href="<?= URL_CONTACT ?>">Contacter le secrétariat</a>

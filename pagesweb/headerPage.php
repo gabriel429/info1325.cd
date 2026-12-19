@@ -306,7 +306,7 @@ $headerSocialLinks = [
 						<?php
 						// Coordonnées issues des réglages (Administration > Paramètres).
 						// Le téléphone n'est affiché que s'il est réellement renseigné.
-						$topbarEmail = function_exists('get_contact_email') ? trim((string)get_contact_email()) : 'contact@sn1325.cd';
+						$topbarEmail = function_exists('get_contact_email') ? trim((string)get_contact_email()) : 'contact@info1325.cd';
 						$topbarPhone = function_exists('get_setting') ? trim((string)get_setting('contact_phone', '')) : '';
 						if (preg_match('/[*xX]/', $topbarPhone) || strlen(preg_replace('/\D/', '', $topbarPhone)) < 8) {
 							$topbarPhone = '';

@@ -136,7 +136,12 @@ function get_site_tagline() {
  * @return string Contact email
  */
 function get_contact_email() {
-    return get_setting('contact_email', 'contact@sn1325.cd');
+    $email = trim((string)get_setting('contact_email', 'contact@info1325.cd'));
+    // Adresse invalide ou sur l'ancien domaine sn1325.cd (qui n'existe pas) : adresse du site
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/@sn1325\.cd$/i', $email)) {
+        return 'contact@info1325.cd';
+    }
+    return $email;
 }
 
 /**

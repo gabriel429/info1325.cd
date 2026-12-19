@@ -33,7 +33,7 @@ try {
         ['site_keywords', 'résolution 1325, femmes, paix, sécurité, RDC', 'general', 'Mots-clés SEO'],
 
         // Contact
-        ['contact_email', 'contact@sn1325.cd', 'contact', 'Email de contact principal'],
+        ['contact_email', 'contact@info1325.cd', 'contact', 'Email de contact principal'],
         ['contact_phone', '+243 811 957 049', 'contact', 'Téléphone de contact'],
         ['contact_address', 'Kinshasa-Gombe, République Démocratique du Congo', 'contact', 'Adresse postale'],
 
