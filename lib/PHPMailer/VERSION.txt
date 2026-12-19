@@ -1,0 +1,3 @@
+PHPMailer 7.5.0 (https://github.com/PHPMailer/PHPMailer, tag v7.5.0), licence LGPL 2.1 (voir LICENSE).
+Copie des fichiers src/PHPMailer.php, src/SMTP.php et src/Exception.php, sans modification.
+Utilisé par pagesweb/mailer.php.

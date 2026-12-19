@@ -68,7 +68,25 @@ try {
 $msg = '';
 $msgType = 'info';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$mailTest = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'mail_test') {
+    // Test d'envoi d'e-mail (n'enregistre aucun paramètre)
+    csrf_validate(true);
+    require_once __DIR__ . '/mailer.php';
+    $testTo = trim((string)($_POST['test_to'] ?? ''));
+    if (!filter_var($testTo, FILTER_VALIDATE_EMAIL)) {
+        $mailTest = ['sent' => false, 'method' => '', 'error' => 'Adresse e-mail invalide.', 'to' => $testTo];
+    } else {
+        $mailTest = sn_mail_send(
+            $testTo,
+            'Test d\'envoi – site SN1325',
+            "Bonjour,\n\nCeci est un e-mail de test envoyé depuis l'administration du site info1325.cd"
+            . " le " . date('d/m/Y à H:i') . ".\n\nSi vous le recevez, l'envoi des e-mails du site fonctionne"
+            . " (accents compris : é è à ç ô).\n\n-- \nSite SN1325\n"
+        );
+        $mailTest['to'] = $testTo;
+    }
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_validate(true);
 
     try {
@@ -147,6 +165,55 @@ require_once __DIR__ . '/admin_layout_top.php';
 
     <div class="row">
         <div class="col-lg-10 mx-auto">
+            <?php
+            if (!function_exists('sn_mail_smtp_config')) { require_once __DIR__ . '/mailer.php'; }
+            $smtpActive = sn_mail_smtp_config() !== null;
+            ?>
+            <div class="admin-card mb-4">
+                <div class="card-header">
+                    <i class="bi bi-envelope-check me-2" style="color:var(--accent)"></i>Envoi des e-mails
+                </div>
+                <div class="card-body p-4">
+                    <?php if ($mailTest !== null): ?>
+                        <?php if ($mailTest['sent']): ?>
+                            <div class="alert alert-success">
+                                <i class="bi bi-check-circle-fill me-2"></i>E-mail de test envoyé à <strong><?= htmlspecialchars($mailTest['to']) ?></strong>
+                                (<?= $mailTest['method'] === 'smtp' ? 'serveur SMTP' : 'envoi intégré du serveur' ?>).
+                                Vérifiez la boîte de réception, et aussi les courriers indésirables.
+                                <?php if ($mailTest['error'] !== ''): ?>
+                                    <div class="small mt-2">Le SMTP a échoué avant l'envoi de secours : <?= htmlspecialchars($mailTest['error']) ?></div>
+                                <?php endif; ?>
+                            </div>
+                        <?php else: ?>
+                            <div class="alert alert-danger">
+                                <i class="bi bi-x-circle-fill me-2"></i>L'envoi a échoué : <?= htmlspecialchars($mailTest['error']) ?>
+                            </div>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                    <p class="mb-2" style="font-size:14px">
+                        Les messages du formulaire de contact sont envoyés à <strong><?= htmlspecialchars(SN_CONTACT_RECIPIENT) ?></strong>.
+                    </p>
+                    <p class="text-muted mb-3" style="font-size:13.5px">
+                        Mode d'envoi :
+                        <?= $smtpActive
+                            ? '<strong>serveur SMTP</strong> (identifiants de config/secrets.php), avec l\'envoi intégré du serveur en secours.'
+                            : '<strong>envoi intégré du serveur</strong> (aucun identifiant SMTP configuré dans config/secrets.php).' ?>
+                    </p>
+                    <form method="post" class="d-flex flex-wrap gap-2 align-items-end">
+                        <?php csrf_field(); ?>
+                        <input type="hidden" name="action" value="mail_test">
+                        <div style="flex:1 1 260px">
+                            <label class="form-label" for="test_to">Envoyer un e-mail de test à</label>
+                            <input type="email" class="form-control" id="test_to" name="test_to" required
+                                   value="<?= htmlspecialchars($mailTest['to'] ?? SN_CONTACT_RECIPIENT) ?>">
+                        </div>
+                        <button type="submit" class="btn btn-admin-primary">
+                            <i class="bi bi-send me-1"></i> Envoyer le test
+                        </button>
+                    </form>
+                </div>
+            </div>
+
             <form method="post">
                 <?php csrf_field(); ?>
 

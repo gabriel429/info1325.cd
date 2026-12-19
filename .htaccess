@@ -43,7 +43,7 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^config/ - [F,L]
-    RewriteRule ^(scripts|data|vendor|mwbi6090|didier_lapiard)/ - [F,L]
+    RewriteRule ^(scripts|data|vendor|lib|mwbi6090|didier_lapiard|mail/logs)/ - [F,L]
 </IfModule>
 
 # Interdire l'accès aux fichiers PHP helpers/internes non destinés au public

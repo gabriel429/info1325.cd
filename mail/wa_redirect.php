@@ -1,5 +1,9 @@
 <?php
-$wa = urldecode($_GET['wa'] ?? '');
+// Seul un lien WhatsApp est accepté (sinon un lien piégé « javascript: » serait exécuté)
+$wa = (string)($_GET['wa'] ?? '');
+if (!preg_match('#^https://wa\.me/\d+(\?text=[^\s"<>]*)?$#', $wa)) {
+    $wa = '';
+}
 $sent = isset($_GET['sent']) && $_GET['sent'] === '1';
 ?>
 <!doctype html>
